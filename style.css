@@ -1,146 +1,65 @@
 * {
-	margin: 0;
-	padding: 0;
-	box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
+/* MAIN WEBSITE BACKGROUND */
 body {
-	background: #0B1020;
-	color: #F5F0E8;
-	font-family: Georgia, serif;
-	min-height: 100vh;
-}
-
-header {
-	display: flex;
-	justify-content: space-between;
-	align-items: center;
-	padding: 40px 80px;
-}
-
-header h2 {
-	font-size: 28px;
-	letter-spacing: 3px;
-}
-
-nav {
-	display: flex;
-	gap: 35px;
-}
-
-nav a {
-	color: #F5F0E8;
-	text-decoration: none;
-	font-size: 16px;
-}
-
-nav a:hover {
-	color: #B99AE8;
-}
-
-main {
-	min-height: 75vh;
-	display: flex;
-	flex-direction: column;
-	justify-content: center;
-	align-items: center;
-	text-align: center;
-	padding: 40px 20px;
-}
-
-main h1 {
-	font-size: 64px;
-	margin-bottom: 25px;
-}
-
-main p {
-	color: #B8B5C9;
-	font-size: 20px;
-	margin-bottom: 25px;
-}
-
-button {
-	background: #8B6BC1;
-	color: white;
-	border: none;
-	padding: 18px 35px;
-	font-size: 16px;
-	letter-spacing: 2px;
-	cursor: pointer;
-	margin-bottom: 25px;
-}
-
-button:hover {
-	background: #A58AD5;
-}
-/* MYTHICA Fantasy Atmosphere */
-
-body {
-    background:
-        radial-gradient(ellipse at 50% 85%, #34234f 0%, transparent 55%),
-        radial-gradient(ellipse at 15% 15%, #182c49 0%, transparent 45%),
-        linear-gradient(135deg, #080d1c, #11152b, #0B1020);
+    color: #F5F0E8;
+    font-family: Georgia, serif;
+    min-height: 100vh;
     overflow-x: hidden;
     position: relative;
-}
 
-body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    background-image:
-        url("mythica-bg.png.jpeg"),
-        radial-gradient(2px 2px at 20% 30%, #ffffffaa 50%, transparent),
-        radial-gradient(2px 2px at 70% 20%, #c9a8ff 50%, transparent),
-        radial-gradient(2px 2px at 85% 65%, #ffffff99 50%, transparent),
-        radial-gradient(2px 2px at 35% 80%, #c9a8ff 50%, transparent);
-    background-size: cover, 250px 250px;
-    background-position: center;
-    background-repeat: no-repeat, repeat;
-    opacity: 0.6;
-    z-index: -1;
-}
-
-main h1 {
-    text-shadow: 0 0 25px #a98be880;
-}
-
-button {
-    box-shadow: 0 0 25px #8B6BC180;
-    border-radius: 4px;
-}
-body {
-    background-image:
+    background:
         linear-gradient(
             rgba(8, 10, 25, 0.35),
             rgba(8, 10, 25, 0.55)
         ),
-        url("./mythica-bg.png.jpeg"),
+        url("./mythica-bg.png.jpeg");
+
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
     background-attachment: fixed;
 }
-button {
-    background: linear-gradient(135deg, #8b5cf6, #c084fc);
-    color: white;
-    padding: 14px 32px;
-    border: 1px solid #d8b4fe;
-    border-radius: 30px;
-    font-size: 16px;
-    letter-spacing: 2px;
-    cursor: pointer;
-    box-shadow: 0 0 15px #a855f7,
-                0 0 30px #8b5cf680;
-    transition: all 0.3s ease;
+
+/* HEADER */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 40px 80px;
+    position: relative;
+    z-index: 2;
 }
 
-button:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 0 25px #c084fc,
-                0 0 45px #a855f7;
+header h2 {
+    font-size: 28px;
+    letter-spacing: 3px;
+    color: #F5F0E8;
 }
+
+/* NAVIGATION */
+nav {
+    display: flex;
+    gap: 35px;
+}
+
+nav a {
+    color: #F5F0E8;
+    text-decoration: none;
+    font-size: 16px;
+    transition: color 0.3s ease;
+}
+
+nav a:hover {
+    color: #B99AE8;
+}
+
+/* HERO SECTION */
+main,
 .hero {
     min-height: 75vh;
     display: flex;
@@ -151,12 +70,15 @@ button:hover {
     padding: 40px 20px;
 }
 
+main h1,
 .hero h1 {
     font-size: 64px;
     color: #F5F0E8;
     margin-bottom: 25px;
+    text-shadow: 0 0 25px #a98be880;
 }
 
+main p,
 .hero p {
     color: #B8B5C9;
     font-size: 20px;
@@ -166,6 +88,30 @@ button:hover {
 .hero .tagline {
     font-size: 16px;
 }
+
+/* BUTTON */
+button {
+    background: linear-gradient(135deg, #8b5cf6, #c084fc);
+    color: white;
+    padding: 14px 32px;
+    border: 1px solid #d8b4fe;
+    border-radius: 30px;
+    font-size: 16px;
+    letter-spacing: 2px;
+    cursor: pointer;
+    margin-bottom: 25px;
+    box-shadow: 0 0 15px #a855f7,
+                0 0 30px #8b5cf680;
+    transition: all 0.3s ease;
+}
+
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 25px #c084fc,
+                0 0 45px #a855f7;
+}
+
+/* WORLD MAP */
 .world-map {
     text-align: center;
     padding: 100px 20px;
@@ -185,6 +131,8 @@ button:hover {
     color: #B8B5C9;
     font-size: 18px;
 }
+
+/* REGION CARDS */
 .region-container {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -206,8 +154,16 @@ button:hover {
     box-shadow: 0 0 25px #8B6BC180;
 }
 
+.region-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
 .region-card h3 {
-    margin-top:10px;
+    margin-top: 10px;
     color: #F5F0E8;
     font-size: 26px;
     margin-bottom: 12px;
@@ -217,13 +173,8 @@ button:hover {
     color: #B8B5C9;
     font-size: 16px;
 }
-.region-card img {
-    width: 100%;
-    height: 220px;
-    object-fit: cover;
-    border-radius: 10px;
-    margin-bottom: 20px;
-}
+
+/* REGION DETAILS */
 .region-detail {
     text-align: center;
     padding: 80px 40px;
@@ -261,6 +212,8 @@ button:hover {
     max-width: 800px;
     margin: 0 auto 25px;
 }
+
+/* FEATURE SECTIONS */
 .feature-section {
     text-align: center;
     padding: 80px 30px;
@@ -309,6 +262,7 @@ button:hover {
     letter-spacing: 3px;
 }
 
+/* MEMORY JOURNAL */
 .feature-card textarea {
     width: 100%;
     min-height: 130px;
@@ -328,7 +282,49 @@ button:hover {
     overflow-wrap: anywhere;
 }
 
+/* MOBILE RESPONSIVE */
 @media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        gap: 20px;
+        padding: 25px 15px;
+    }
+
+    nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 18px;
+    }
+
+    main h1,
+    .hero h1 {
+        font-size: 40px;
+    }
+
+    main p,
+    .hero p {
+        font-size: 17px;
+    }
+
+    .world-map {
+        margin: 25px 12px;
+        padding: 50px 15px;
+    }
+
+    .region-container {
+        grid-template-columns: 1fr;
+    }
+
+    .region-detail {
+        margin: 25px 12px;
+        padding: 45px 15px;
+    }
+
+    .region-detail img {
+        width: 100%;
+        height: auto;
+    }
+
     .feature-section {
         margin: 25px 12px;
         padding: 45px 15px;

@@ -90,6 +90,7 @@ body::before {
     inset: 0;
     pointer-events: none;
     background-image:
+		url("./mythica-bg.png.jpeg")
         radial-gradient(2px 2px at 20% 30%, #ffffffaa 50%, transparent),
         radial-gradient(2px 2px at 70% 20%, #c9a8ff 50%, transparent),
         radial-gradient(2px 2px at 85% 65%, #ffffff99 50%, transparent),

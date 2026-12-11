@@ -114,7 +114,7 @@ body {
             rgba(8, 10, 25, 0.35),
             rgba(8, 10, 25, 0.55)
         ),
-        url("./mythica-bg.png.jpeg.");
+        url("./mythica-bg.png.jpeg"),
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;

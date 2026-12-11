@@ -12,7 +12,7 @@ body {
     overflow-x: hidden;
     position: relative;
 
-    background:
+    background-image:
         linear-gradient(
             rgba(8, 10, 25, 0.35),
             rgba(8, 10, 25, 0.55)

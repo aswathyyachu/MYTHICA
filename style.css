@@ -1,0 +1,341 @@
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+body {
+	background: #0B1020;
+	color: #F5F0E8;
+	font-family: Georgia, serif;
+	min-height: 100vh;
+}
+
+header {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	padding: 40px 80px;
+}
+
+header h2 {
+	font-size: 28px;
+	letter-spacing: 3px;
+}
+
+nav {
+	display: flex;
+	gap: 35px;
+}
+
+nav a {
+	color: #F5F0E8;
+	text-decoration: none;
+	font-size: 16px;
+}
+
+nav a:hover {
+	color: #B99AE8;
+}
+
+main {
+	min-height: 75vh;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	text-align: center;
+	padding: 40px 20px;
+}
+
+main h1 {
+	font-size: 64px;
+	margin-bottom: 25px;
+}
+
+main p {
+	color: #B8B5C9;
+	font-size: 20px;
+	margin-bottom: 25px;
+}
+
+button {
+	background: #8B6BC1;
+	color: white;
+	border: none;
+	padding: 18px 35px;
+	font-size: 16px;
+	letter-spacing: 2px;
+	cursor: pointer;
+	margin-bottom: 25px;
+}
+
+button:hover {
+	background: #A58AD5;
+}
+/* MYTHICA Fantasy Atmosphere */
+
+body {
+    background:
+        radial-gradient(ellipse at 50% 85%, #34234f 0%, transparent 55%),
+        radial-gradient(ellipse at 15% 15%, #182c49 0%, transparent 45%),
+        linear-gradient(135deg, #080d1c, #11152b, #0B1020);
+    overflow-x: hidden;
+    position: relative;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+        radial-gradient(2px 2px at 20% 30%, #ffffffaa 50%, transparent),
+        radial-gradient(2px 2px at 70% 20%, #c9a8ff 50%, transparent),
+        radial-gradient(2px 2px at 85% 65%, #ffffff99 50%, transparent),
+        radial-gradient(2px 2px at 35% 80%, #c9a8ff 50%, transparent);
+    background-size: 250px 250px;
+    opacity: 0.6;
+    z-index: -1;
+}
+
+main h1 {
+    text-shadow: 0 0 25px #a98be880;
+}
+
+button {
+    box-shadow: 0 0 25px #8B6BC180;
+    border-radius: 4px;
+}
+body {
+    background-image:
+        linear-gradient(
+            rgba(8, 10, 25, 0.35),
+            rgba(8, 10, 25, 0.55)
+        ),
+        url("./assest/mythica-bg.png.jpeg.");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+button {
+    background: linear-gradient(135deg, #8b5cf6, #c084fc);
+    color: white;
+    padding: 14px 32px;
+    border: 1px solid #d8b4fe;
+    border-radius: 30px;
+    font-size: 16px;
+    letter-spacing: 2px;
+    cursor: pointer;
+    box-shadow: 0 0 15px #a855f7,
+                0 0 30px #8b5cf680;
+    transition: all 0.3s ease;
+}
+
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 25px #c084fc,
+                0 0 45px #a855f7;
+}
+.hero {
+    min-height: 75vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.hero h1 {
+    font-size: 64px;
+    color: #F5F0E8;
+    margin-bottom: 25px;
+}
+
+.hero p {
+    color: #B8B5C9;
+    font-size: 20px;
+    margin-bottom: 25px;
+}
+
+.hero .tagline {
+    font-size: 16px;
+}
+.world-map {
+    text-align: center;
+    padding: 100px 20px;
+    background: rgba(20, 25, 50, 0.65);
+    margin: 40px 80px;
+    border: 1px solid #8B6BC1;
+    border-radius: 15px;
+}
+
+.world-map h2 {
+    color: #F5F0E8;
+    font-size: 36px;
+    margin-bottom: 20px;
+}
+
+.world-map p {
+    color: #B8B5C9;
+    font-size: 18px;
+}
+.region-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+    margin-top: 50px;
+}
+
+.region-card {
+    background: linear-gradient(135deg, #25213f, #171d35);
+    border: 1px solid #8B6BC1;
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+    transition: 0.3s ease;
+}
+
+.region-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 0 25px #8B6BC180;
+}
+
+.region-card h3 {
+    margin-top:10px;
+    color: #F5F0E8;
+    font-size: 26px;
+    margin-bottom: 12px;
+}
+
+.region-card p {
+    color: #B8B5C9;
+    font-size: 16px;
+}
+.region-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+.region-detail {
+    text-align: center;
+    padding: 80px 40px;
+    margin: 50px 80px;
+    background: rgba(20, 25, 50, 0.75);
+    border: 1px solid #8B6BC1;
+    border-radius: 15px;
+}
+
+.region-detail h2 {
+    font-size: 36px;
+    color: #F5F0E8;
+    margin-bottom: 30px;
+}
+
+.region-detail img {
+    width: 80%;
+    max-width: 700px;
+    height: 350px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-bottom: 30px;
+}
+
+.region-detail h3 {
+    color: #C9A8FF;
+    font-size: 24px;
+    margin: 20px 0;
+}
+
+.region-detail p {
+    color: #B8B5C9;
+    font-size: 17px;
+    line-height: 1.8;
+    max-width: 800px;
+    margin: 0 auto 25px;
+}
+.feature-section {
+    text-align: center;
+    padding: 80px 30px;
+    margin: 50px 80px;
+    background: rgba(20, 25, 50, 0.75);
+    border: 1px solid #8B6BC1;
+    border-radius: 15px;
+}
+
+.feature-section > h2 {
+    font-size: 36px;
+    color: #F5F0E8;
+    margin-bottom: 35px;
+}
+
+.feature-card {
+    max-width: 850px;
+    margin: auto;
+    padding: 40px;
+    background: linear-gradient(135deg, #25213f, #171d35);
+    border: 1px solid #8B6BC1;
+    border-radius: 12px;
+}
+
+.feature-card h3 {
+    color: #F5F0E8;
+    font-size: 30px;
+    margin: 15px 0;
+}
+
+.feature-card h4 {
+    color: #C9A8FF;
+    font-size: 20px;
+    margin-bottom: 20px;
+}
+
+.feature-card p {
+    color: #B8B5C9;
+    font-size: 17px;
+    line-height: 1.8;
+    margin-bottom: 20px;
+}
+
+.category {
+    color: #C9A8FF !important;
+    letter-spacing: 3px;
+}
+
+.feature-card textarea {
+    width: 100%;
+    min-height: 130px;
+    padding: 15px;
+    margin: 15px 0;
+    background: #0B1020;
+    color: #F5F0E8;
+    border: 1px solid #8B6BC1;
+    border-radius: 8px;
+    font-size: 16px;
+    resize: vertical;
+}
+
+#memory-list {
+    margin-top: 20px;
+    color: #F5F0E8;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 768px) {
+    .feature-section {
+        margin: 25px 12px;
+        padding: 45px 15px;
+    }
+
+    .feature-card {
+        padding: 25px 15px;
+    }
+
+    .feature-section > h2 {
+        font-size: 28px;
+    }
+}

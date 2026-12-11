@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+	<title>MYTHICA – A World That Remembers You</title>
+
+	<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+	<!-- HEADER -->
+	<header>
+		<h2>MYTHICA</h2>
+
+		<nav>
+			<a href="#home">Home</a>
+			<a href="#world-map">Explore</a>
+			<a href="#journal">Journal</a>
+			<a href="#character">About</a>
+		</nav>
+	</header>
+
+	<main>
+
+		<!-- HOME SECTION -->
+		<section class="hero" id="home">
+			<h1>A World That Remembers You</h1>
+
+			<p>
+				Every forgotten story is waiting to be discovered.
+			</p>
+
+			<button onclick="document.getElementById('world-map').scrollIntoView({behavior:'smooth'})">
+				ENTER MYTHICA
+			</button>
+
+			<p class="tagline">Your journey begins here.</p>
+		</section>
+
+
+		<!-- WORLD MAP -->
+		<section class="world-map" id="world-map">
+
+			<h2>Welcome to Mythica</h2>
+
+			<p>Your journey starts here. Explore the four forgotten realms.</p>
+
+			<div class="region-container">
+
+				<div class="region-card">
+					<img src="assest\eldoria.png.jpeg" alt="Eldoria">
+					<h3>Eldoria</h3>
+					<p>The Forgotten Kingdom</p>
+				</div>
+
+				<div class="region-card">
+					<img src="assest\mystwood.png.jpeg" alt="Mystwood">
+					<h3>Mystwood</h3>
+					<p>The Whispering Forest</p>
+				</div>
+
+				<div class="region-card">
+					<img src="assest\frostvale.png.jpeg" alt="Frostvale">
+					<h3>Frostvale</h3>
+					<p>The Silent Realm</p>
+				</div>
+
+				<div class="region-card">
+					<img src="assest\aetheria.png.jpeg" alt="Aetheria">
+					<h3>Aetheria</h3>
+					<p>The Sky of Secrets</p>
+				</div>
+
+			</div>
+		</section>
+
+
+		<!-- ELDORIA -->
+		<section class="region-detail">
+
+			<h2>Eldoria</h2>
+
+			<img src="assest\eldoria.png.jpeg" alt="Eldoria Kingdom">
+
+			<h3>The Forgotten Kingdom</h3>
+
+			<p>
+				Once a powerful kingdom, Eldoria hides ancient memories
+				within its forgotten castles and mysterious ruins.
+				Discover the secrets of its lost history.
+			</p>
+
+		</section>
+
+
+		<!-- MYSTWOOD -->
+		<section class="region-detail">
+
+			<h2>Mystwood</h2>
+
+			<img src="assest\mystwood.png.jpeg" alt="Mystwood Forest">
+
+			<h3>The Whispering Forest</h3>
+
+			<p>
+				A mysterious forest filled with forgotten voices,
+				hidden paths and magical secrets.
+				Listen carefully to discover its stories.
+			</p>
+
+		</section>
+
+
+		<!-- FROSTVALE -->
+		<section class="region-detail">
+
+			<h2>Frostvale</h2>
+
+			<img src="assest\frostvale.png.jpeg" alt="Frostvale">
+
+			<h3>The Silent Realm</h3>
+
+			<p>
+				A frozen world where time seems to stand still.
+				Beneath its endless snow lie memories waiting
+				to be discovered.
+			</p>
+
+		</section>
+
+
+		<!-- AETHERIA -->
+		<section class="region-detail">
+
+			<h2>Aetheria</h2>
+
+			<img src="assest\aetheria.png.jpeg" alt="Aetheria">
+
+			<h3>The Sky of Secrets</h3>
+
+			<p>
+				A magical realm above the clouds.
+				Explore its floating lands and uncover
+				the secrets hidden in the sky.
+			</p>
+
+		</section>
+
+
+		<!-- CHARACTER & LORE -->
+		<section class="feature-section" id="character">
+
+			<h2>Character & Lore</h2>
+
+			<div class="feature-card">
+
+				<h3>AEREN</h3>
+
+				<h4>The Last Memory Keeper</h4>
+
+				<p>
+					Aeren is the guardian of forgotten memories.
+					He carries the knowledge of Mythica's ancient world
+					and guides explorers towards the truth.
+				</p>
+
+				<p>
+					His mission is to restore the memories that time
+					has erased and reveal the secrets of the four realms.
+				</p>
+
+			</div>
+		</section>
+
+
+		<!-- MYSTERY DISCOVERY -->
+		<section class="feature-section" id="mystery">
+
+			<h2>Mystery Discovery</h2>
+
+			<div class="feature-card">
+
+				<p class="category">ANCIENT ARTIFACT</p>
+
+				<h3>THE LOST CROWN</h3>
+
+				<p>
+					An ancient crown holds the memory of Mythica's
+					lost kingdom.
+				</p>
+
+				<p id="clue-status">STATUS: UNDISCOVERED</p>
+
+				<button id="discover-btn">DISCOVER CLUE</button>
+
+				<p id="clue-message"></p>
+
+			</div>
+		</section>
+
+
+		<!-- MEMORY JOURNAL -->
+		<section class="feature-section" id="journal">
+
+			<h2>Memory Journal</h2>
+
+			<div class="feature-card">
+
+				<h3>Your Journey, Your Memories</h3>
+
+				<p>
+					Record the clues, discoveries and stories
+					you uncover throughout Mythica.
+				</p>
+
+				<textarea id="memory-input"
+					placeholder="Write your discovery here..."></textarea>
+
+				<button id="save-memory">SAVE MEMORY</button>
+
+				<p id="memory-message"></p>
+
+				<div id="memory-list"></div>
+
+			</div>
+		</section>
+
+
+		<!-- WORLD TRANSFORMATION -->
+		<section class="feature-section" id="transformation">
+
+			<h2>World Transformation</h2>
+
+			<div class="feature-card">
+
+				<h3>A World That Changes With You</h3>
+
+				<p id="world-message">
+					Mythica is waiting for its forgotten memories
+					to return.
+				</p>
+
+				<button id="transform-btn">RESTORE THE WORLD</button>
+
+			</div>
+		</section>
+
+	</main>
+
+
+	<!-- FOOTER -->
+	<footer>
+		<p>Discover • Explore • Remember</p>
+		<p>© 2026 MYTHICA. All rights reserved.</p>
+	</footer>
+
+
+	<!-- JAVASCRIPT -->
+	<script src="script.js"></script>
+
+</body>
+</html>

@@ -8,17 +8,22 @@
 
     <title>MYTHICA – A World That Remembers You</title>
 
-    <meta name="description" content="Enter MYTHICA, an interactive fantasy world of forgotten kingdoms, hidden clues and ancient memories.">
+    <meta name="description" content="Explore eight forgotten regions, discover hidden clues, recover ancient artifacts and restore the memories of MYTHICA.">
 
-    <link rel="stylesheet" href="style.css">
-
+    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
+
+    <!-- BACKGROUND EFFECT -->
+    <div class="background-overlay"></div>
 
     <!-- ================= HEADER ================= -->
 
@@ -27,31 +32,44 @@
 
             <a href="#home" class="logo">MYTHICA</a>
 
-            <nav class="main-nav">
+            <nav class="main-nav" id="main-nav">
                 <a href="#home">Home</a>
                 <a href="#world-map">Explore</a>
                 <a href="#journal">Journal</a>
                 <a href="#character">About</a>
             </nav>
 
-            <button class="menu-toggle" id="menu-toggle" aria-label="Open navigation">
+            <button
+                class="menu-toggle"
+                id="menu-toggle"
+                type="button"
+                aria-label="Toggle navigation"
+                aria-expanded="false"
+            >
                 ☰
             </button>
 
         </div>
     </header>
 
-    <!-- ================= HOME / HERO ================= -->
 
     <main>
+
+        <!-- ================= 01. WELCOME SCREEN ================= -->
 
         <section id="home" class="hero-section">
 
             <div class="hero-content">
 
-                <p class="hero-subtitle">A WORLD THAT REMEMBERS YOU</p>
+                <p class="hero-subtitle">
+                    A WORLD THAT REMEMBERS YOU
+                </p>
 
                 <h1>MYTHICA</h1>
+
+                <div class="hero-divider">
+                    <span>✦</span>
+                </div>
 
                 <p class="hero-description">
                     Beyond forgotten kingdoms and whispering forests,
@@ -68,9 +86,15 @@
 
             </div>
 
+            <div class="scroll-indicator">
+                <span>DISCOVER THE UNKNOWN</span>
+                <span class="scroll-arrow">↓</span>
+            </div>
+
         </section>
 
-        <!-- ================= WORLD MAP ================= -->
+
+        <!-- ================= 02. WORLD MAP ================= -->
 
         <section id="world-map" class="world-map-section">
 
@@ -100,14 +124,48 @@
 
             </div>
 
-            <!-- JavaScript creates all 8 region cards here -->
-            <div class="region-grid" id="region-grid"></div>
+            <!--
+                JavaScript will create the 8 clickable
+                region markers inside this atlas.
+            -->
+
+            <div class="atlas-container">
+
+                <div class="atlas-map" id="atlas-map">
+
+                    <div class="atlas-decoration">
+                        <span class="atlas-compass">✧</span>
+                    </div>
+
+                    <div class="atlas-title">
+                        <span>THE EIGHT KINGDOMS</span>
+                    </div>
+
+                    <div
+                        class="region-markers"
+                        id="region-grid"
+                        aria-label="Eight regions of MYTHICA"
+                    ></div>
+
+                </div>
+
+            </div>
+
+            <div class="map-legend">
+                <span class="legend-symbol">✦</span>
+                <span>Select a region to begin your journey</span>
+            </div>
 
         </section>
 
-        <!-- ================= REGION EXPLORATION ================= -->
 
-        <section id="region-exploration" class="region-exploration-section" hidden>
+        <!-- ================= 03. REGION EXPLORER ================= -->
+
+        <section
+            id="region-exploration"
+            class="region-exploration-section"
+            hidden
+        >
 
             <div class="section-heading">
 
@@ -123,53 +181,130 @@
 
             <div id="region-content" class="region-content"></div>
 
-            <div id="location-grid" class="location-grid"></div>
+            <div class="region-progress">
 
-            <button type="button" class="secondary-btn" onclick="renderWorldMap()">
-                Return to World Map
-            </button>
+                <div class="progress-heading">
+                    <span>REGION DISCOVERY</span>
+                    <span id="region-progress-text">0 / 5</span>
+                </div>
+
+                <div class="progress-track">
+                    <div
+                        class="progress-fill"
+                        id="region-progress-fill"
+                    ></div>
+                </div>
+
+            </div>
+
+            <div class="location-heading">
+                <p class="section-eyebrow">HIDDEN PLACES</p>
+                <h3>Explore the Locations</h3>
+            </div>
+
+            <div
+                id="location-grid"
+                class="location-grid"
+            ></div>
+
+            <div class="section-actions">
+
+                <button
+                    type="button"
+                    class="secondary-btn"
+                    id="back-to-map"
+                >
+                    ← Return to World Map
+                </button>
+
+            </div>
 
         </section>
 
-        <!-- ================= LOCATION EXPLORATION ================= -->
 
-        <section id="location-exploration" class="location-exploration-section" hidden>
+        <!-- ================= 04. LOCATION EXPLORER ================= -->
+
+        <section
+            id="location-exploration"
+            class="location-exploration-section"
+            hidden
+        >
 
             <div class="section-heading">
 
                 <p class="section-eyebrow">A HIDDEN PLACE</p>
 
-                <h2 id="location-title">Location</h2>
+                <h2 id="location-title">Location Name</h2>
 
                 <p id="location-description"></p>
 
             </div>
 
-            <div id="location-content" class="location-content"></div>
+            <div
+                id="location-content"
+                class="location-content"
+            ></div>
 
-            <div id="room-container" class="room-container"></div>
+            <div class="room-heading">
+                <p class="section-eyebrow">INTERACTIVE EXPLORATION</p>
+                <h3>Discover the Hidden Rooms</h3>
+            </div>
+
+            <div
+                id="room-container"
+                class="room-container"
+            ></div>
 
             <div class="location-navigation">
 
-                <button type="button" id="previous-room" class="secondary-btn">
-                    Previous
+                <button
+                    type="button"
+                    id="previous-room"
+                    class="secondary-btn"
+                >
+                    ← Previous
                 </button>
 
-                <button type="button" id="next-room" class="primary-btn">
-                    Continue
+                <button
+                    type="button"
+                    id="next-room"
+                    class="primary-btn"
+                >
+                    Continue →
                 </button>
 
             </div>
 
-            <button type="button" class="secondary-btn" onclick="renderWorldMap()">
-                Back to World Map
-            </button>
+            <div class="section-actions">
+
+                <button
+                    type="button"
+                    class="secondary-btn"
+                    id="back-to-region"
+                >
+                    Back to Region
+                </button>
+
+                <button
+                    type="button"
+                    class="secondary-btn"
+                    id="location-back-to-map"
+                >
+                    World Map
+                </button>
+
+            </div>
 
         </section>
 
-        <!-- ================= PUZZLE VIEW ================= -->
 
-        <section id="puzzle-view" class="puzzle-section" hidden>
+        <!-- ================= 05. CLUE PUZZLE ================= -->
+
+        <section
+            id="puzzle-view"
+            class="puzzle-section"
+            hidden
+        >
 
             <div class="section-heading">
 
@@ -183,11 +318,27 @@
 
             </div>
 
-            <div id="puzzle-content" class="puzzle-content"></div>
+            <div
+                id="puzzle-content"
+                class="puzzle-content"
+            ></div>
+
+            <div class="section-actions">
+
+                <button
+                    type="button"
+                    class="secondary-btn"
+                    id="back-from-puzzle"
+                >
+                    ← Return to Exploration
+                </button>
+
+            </div>
 
         </section>
 
-        <!-- ================= MYSTERY DISCOVERY ================= -->
+
+        <!-- ================= 06. MYSTERY DISCOVERY ================= -->
 
         <section id="mystery" class="mystery-section">
 
@@ -208,23 +359,34 @@
 
                 <div class="mystery-symbol">✧</div>
 
+                <p class="card-eyebrow">A FRAGMENT OF THE PAST</p>
+
                 <h3>The Forgotten Clue</h3>
 
                 <p id="clue-status">
                     An unknown memory is waiting to be discovered.
                 </p>
 
-                <button type="button" id="discover-btn" class="primary-btn">
+                <button
+                    type="button"
+                    id="discover-btn"
+                    class="primary-btn"
+                >
                     Discover Clue
                 </button>
 
-                <p id="clue-message" class="message-text" aria-live="polite"></p>
+                <p
+                    id="clue-message"
+                    class="message-text"
+                    aria-live="polite"
+                ></p>
 
             </div>
 
         </section>
 
-        <!-- ================= MEMORY JOURNAL ================= -->
+
+        <!-- ================= 07. MEMORY JOURNAL ================= -->
 
         <section id="journal" class="journal-section">
 
@@ -236,7 +398,7 @@
 
                 <p>
                     Every discovery becomes a memory.
-                    Write down what you find along your journey.
+                    Record the stories you uncover.
                 </p>
 
             </div>
@@ -253,11 +415,19 @@
                     placeholder="Write your discovery or memory here..."
                 ></textarea>
 
-                <button type="button" id="save-memory" class="primary-btn">
+                <button
+                    type="button"
+                    id="save-memory"
+                    class="primary-btn"
+                >
                     Save Memory
                 </button>
 
-                <p id="memory-message" class="message-text" aria-live="polite"></p>
+                <p
+                    id="memory-message"
+                    class="message-text"
+                    aria-live="polite"
+                ></p>
 
             </div>
 
@@ -271,7 +441,8 @@
 
         </section>
 
-        <!-- ================= INVENTORY ================= -->
+
+        <!-- ================= 08. ARTIFACT INVENTORY ================= -->
 
         <section id="inventory" class="inventory-section">
 
@@ -287,11 +458,15 @@
 
             </div>
 
-            <div id="inventory-list" class="inventory-grid"></div>
+            <div
+                id="inventory-list"
+                class="inventory-grid"
+            ></div>
 
         </section>
 
-        <!-- ================= CHARACTER AND LORE ================= -->
+
+        <!-- ================= 09. CHARACTER & LORE ================= -->
 
         <section id="character" class="character-section">
 
@@ -308,6 +483,8 @@
                 <div class="character-symbol">✧</div>
 
                 <div class="character-info">
+
+                    <p class="card-eyebrow">THE MEMORY KEEPER</p>
 
                     <h3>Aeren</h3>
 
@@ -331,27 +508,10 @@
 
             </div>
 
-            <div class="lore-content">
-
-                <h3>The Legend of MYTHICA</h3>
-
-                <p>
-                    MYTHICA is a world shaped by memories.
-                    Its kingdoms, forests, mountains and skies
-                    hold stories that have been lost through time.
-                </p>
-
-                <p>
-                    Only those willing to explore can uncover
-                    the forgotten truth and restore the memories
-                    that connect this world.
-                </p>
-
-            </div>
-
         </section>
 
-        <!-- ================= LORE ================= -->
+
+        <!-- ================= 10. WORLD LORE ================= -->
 
         <section id="lore" class="lore-section">
 
@@ -368,13 +528,20 @@
 
             </div>
 
-            <div id="lore-content" class="lore-grid"></div>
+            <div
+                id="lore-content"
+                class="lore-grid"
+            ></div>
 
         </section>
 
-        <!-- ================= WORLD TRANSFORMATION ================= -->
 
-        <section id="transformation" class="transformation-section">
+        <!-- ================= 11. WORLD TRANSFORMATION ================= -->
+
+        <section
+            id="transformation"
+            class="transformation-section"
+        >
 
             <div class="section-heading">
 
@@ -392,11 +559,33 @@
 
                 <div class="transformation-symbol">✦</div>
 
+                <h3>The Awakening</h3>
+
                 <p id="world-message">
                     The world is waiting for its memories to return.
                 </p>
 
-                <button type="button" id="transform-btn" class="primary-btn">
+                <div class="restoration-progress">
+
+                    <div class="progress-heading">
+                        <span>WORLD RESTORATION</span>
+                        <span id="world-progress-text">0%</span>
+                    </div>
+
+                    <div class="progress-track">
+                        <div
+                            class="progress-fill"
+                            id="world-progress-fill"
+                        ></div>
+                    </div>
+
+                </div>
+
+                <button
+                    type="button"
+                    id="transform-btn"
+                    class="primary-btn"
+                >
                     Restore the World
                 </button>
 
@@ -404,13 +593,16 @@
 
         </section>
 
-        <!-- ================= FINAL ENDING ================= -->
+
+        <!-- ================= 12. FINAL ENDING ================= -->
 
         <section id="ending" class="ending-section">
 
             <div class="ending-content">
 
                 <p class="section-eyebrow">THE FINAL CHAPTER</p>
+
+                <div class="ending-symbol">✧</div>
 
                 <h2>The Last Memory</h2>
 
@@ -437,6 +629,7 @@
         </section>
 
     </main>
+
 
     <!-- ================= FOOTER ================= -->
 
@@ -465,9 +658,16 @@
 
     </footer>
 
+
     <!-- ================= TOAST MESSAGE ================= -->
 
-    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <div
+        id="toast"
+        class="toast"
+        role="status"
+        aria-live="polite"
+    ></div>
+
 
     <!-- ================= JAVASCRIPT ================= -->
 
@@ -475,3 +675,5 @@
 
 </body>
 </html>
+
+

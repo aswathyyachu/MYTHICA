@@ -1,34 +1,32 @@
 
-/* =====================================================
+
+/* =========================================
    MYTHICA – A WORLD THAT REMEMBERS YOU
-   Complete Website Stylesheet
-===================================================== */
+   Main Stylesheet
+========================================= */
 
-
-/* ================= ROOT VARIABLES ================= */
+/* ---------- 1. ROOT & RESET ---------- */
 
 :root {
     --bg: #080b18;
-    --bg-light: #10162b;
-    --bg-card: rgba(20, 25, 46, 0.88);
+    --bg-light: #11172b;
+    --surface: rgba(20, 27, 48, 0.88);
+    --surface-light: rgba(35, 43, 68, 0.85);
 
-    --gold: #d8b66a;
-    --gold-light: #f2d99b;
-    --gold-dark: #92713b;
+    --gold: #d7b875;
+    --gold-light: #f0dba5;
+    --purple: #9c8bd9;
+    --blue: #8da9d7;
 
-    --text: #eee9dc;
-    --text-muted: #b8b5ad;
+    --text: #f1eee8;
+    --muted: #b5b4c1;
 
-    --border: rgba(216, 182, 106, 0.25);
+    --border: rgba(215, 184, 117, 0.3);
+    --shadow: 0 15px 45px rgba(0, 0, 0, 0.35);
 
-    --shadow: 0 10px 35px rgba(0, 0, 0, 0.4);
-
-    --heading-font: "Cinzel", serif;
-    --body-font: "Inter", sans-serif;
+    --serif: Georgia, "Times New Roman", serif;
+    --sans: "Segoe UI", Arial, sans-serif;
 }
-
-
-/* ================= RESET ================= */
 
 * {
     margin: 0;
@@ -42,19 +40,17 @@ html {
 }
 
 body {
-    font-family: var(--body-font);
-    color: var(--text);
-
+    min-height: 100vh;
+    font-family: var(--sans);
     background:
         linear-gradient(
-            rgba(5, 8, 20, 0.72),
-            rgba(5, 8, 20, 0.88)
+            rgba(5, 8, 20, 0.78),
+            rgba(5, 8, 20, 0.91)
         ),
         url("mythica-bg.png.jpeg") center / cover fixed,
         var(--bg);
-
+    color: var(--text);
     line-height: 1.7;
-    min-height: 100vh;
     overflow-x: hidden;
 }
 
@@ -64,18 +60,13 @@ textarea {
     font: inherit;
 }
 
-button,
-a {
-    -webkit-tap-highlight-color: transparent;
+button {
+    cursor: pointer;
 }
 
 a {
     color: inherit;
     text-decoration: none;
-}
-
-button {
-    cursor: pointer;
 }
 
 img {
@@ -87,51 +78,70 @@ img {
     display: none !important;
 }
 
+::selection {
+    background: var(--gold);
+    color: #111;
+}
 
-/* ================= HEADER ================= */
+
+/* ---------- 2. BACKGROUND OVERLAY ---------- */
+
+.background-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+        radial-gradient(
+            circle at 50% 15%,
+            rgba(116, 91, 166, 0.13),
+            transparent 45%
+        );
+}
+
+
+/* ---------- 3. HEADER ---------- */
 
 .main-header {
-    width: 100%;
     position: sticky;
     top: 0;
     z-index: 1000;
-
-    background: rgba(7, 10, 23, 0.94);
-    backdrop-filter: blur(15px);
-
+    width: 100%;
+    background: rgba(7, 10, 24, 0.92);
+    backdrop-filter: blur(16px);
     border-bottom: 1px solid var(--border);
 }
 
 .header-container {
     max-width: 1250px;
+    min-height: 78px;
     margin: auto;
-    padding: 18px 35px;
-
+    padding: 12px 5%;
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 25px;
 }
 
 .logo {
-    font-family: var(--heading-font);
-    font-size: 27px;
-    font-weight: 700;
-
-    color: var(--gold-light);
+    font-family: var(--serif);
+    font-size: 28px;
+    font-weight: bold;
     letter-spacing: 5px;
+    color: var(--gold-light);
 }
 
 .main-nav {
     display: flex;
     align-items: center;
-    gap: 38px;
+    gap: 32px;
 }
 
 .main-nav a {
     font-size: 13px;
-    color: var(--text-muted);
-    letter-spacing: 1px;
-
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--muted);
     transition: 0.3s;
 }
 
@@ -141,423 +151,572 @@ img {
 
 .menu-toggle {
     display: none;
-
-    color: var(--gold-light);
+    color: var(--gold);
     background: transparent;
     border: 1px solid var(--border);
-
-    padding: 8px 12px;
-    border-radius: 6px;
+    padding: 8px 13px;
+    border-radius: 5px;
 }
 
 
-/* ================= COMMON SECTIONS ================= */
-
-section {
-    padding: 100px 7%;
-    position: relative;
-}
-
-.section-heading {
-    text-align: center;
-    max-width: 800px;
-
-    margin: 0 auto 55px;
-}
-
-.section-eyebrow {
-    color: var(--gold);
-    font-size: 11px;
-    letter-spacing: 5px;
-    font-weight: 600;
-
-    margin-bottom: 16px;
-}
-
-.section-heading h2 {
-    font-family: var(--heading-font);
-    font-size: clamp(30px, 4vw, 46px);
-
-    color: var(--gold-light);
-    font-weight: 500;
-
-    margin-bottom: 18px;
-}
-
-.section-heading > p:last-child {
-    color: var(--text-muted);
-    font-size: 14px;
-    line-height: 1.9;
-}
-
-
-/* ================= HERO SECTION ================= */
+/* ---------- 4. HERO SECTION ---------- */
 
 .hero-section {
-    min-height: 90vh;
-
+    min-height: 88vh;
+    padding: 100px 7%;
     display: flex;
-    align-items: center;
     justify-content: center;
-
+    align-items: center;
     text-align: center;
-
+    position: relative;
     background:
-        linear-gradient(
-            rgba(5, 8, 20, 0.42),
-            rgba(5, 8, 20, 0.82)
+        radial-gradient(
+            ellipse at center,
+            rgba(83, 72, 137, 0.2),
+            transparent 65%
         );
-
-    border-bottom: 1px solid var(--border);
 }
 
 .hero-content {
     max-width: 850px;
-    animation: fadeUp 1.2s ease;
+}
+
+.hero-section h1 {
+    font-family: var(--serif);
+    font-size: clamp(55px, 9vw, 110px);
+    letter-spacing: 12px;
+    color: var(--gold-light);
+    line-height: 1.15;
+    text-shadow: 0 0 35px rgba(215, 184, 117, 0.25);
 }
 
 .hero-subtitle {
-    color: var(--gold);
-    font-size: 12px;
-    letter-spacing: 6px;
-    margin-bottom: 22px;
+    margin-top: 15px;
+    font-family: var(--serif);
+    font-size: clamp(20px, 3vw, 30px);
+    color: var(--purple);
+    letter-spacing: 3px;
 }
 
-.hero-content h1 {
-    font-family: var(--heading-font);
-    font-size: clamp(55px, 10vw, 105px);
-
-    color: var(--gold-light);
-    letter-spacing: 12px;
-
-    text-shadow: 0 0 35px rgba(216, 182, 106, 0.25);
+.hero-divider {
+    width: 100px;
+    height: 1px;
+    margin: 30px auto;
+    background: var(--gold);
 }
 
 .hero-description {
     max-width: 650px;
-    margin: 20px auto;
-
-    color: var(--text);
-    font-size: 17px;
+    margin: auto;
+    color: var(--muted);
+    font-size: 16px;
 }
 
 .hero-tagline {
-    color: var(--gold);
-    font-size: 13px;
-    letter-spacing: 1px;
-
-    margin: 25px 0 35px;
-}
-
-
-/* ================= BUTTONS ================= */
-
-.primary-btn,
-.secondary-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-
-    padding: 13px 28px;
-    margin-top: 15px;
-
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 2px;
-
-    border-radius: 4px;
-    transition: 0.3s ease;
+    margin-top: 18px;
+    font-family: var(--serif);
+    font-style: italic;
+    color: var(--gold-light);
 }
 
 .primary-btn {
-    background: linear-gradient(
-        135deg,
-        var(--gold-light),
-        var(--gold)
-    );
-
-    color: #171321;
-    border: 1px solid var(--gold);
+    display: inline-block;
+    margin-top: 35px;
+    padding: 14px 34px;
+    background: linear-gradient(135deg, #d7b875, #a98a4e);
+    color: #17131c;
+    border: 1px solid var(--gold-light);
+    border-radius: 3px;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    transition: 0.3s;
 }
 
 .primary-btn:hover {
-    transform: translateY(-3px);
-
-    box-shadow:
-        0 8px 25px rgba(216, 182, 106, 0.3);
+    transform: translateY(-4px);
+    box-shadow: 0 8px 30px rgba(215, 184, 117, 0.25);
 }
 
-.secondary-btn {
-    background: transparent;
-    color: var(--gold-light);
-
-    border: 1px solid var(--border);
+.scroll-indicator {
+    position: absolute;
+    bottom: 35px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: var(--muted);
+    font-size: 12px;
+    letter-spacing: 2px;
 }
 
-.secondary-btn:hover {
-    background: rgba(216, 182, 106, 0.1);
-    border-color: var(--gold);
+.scroll-arrow {
+    display: block;
+    margin-top: 8px;
+    color: var(--gold);
+    font-size: 24px;
 }
 
 
-/* ================= WORLD MAP ================= */
+/* ---------- 5. COMMON SECTION STYLES ---------- */
 
-.world-map-section {
-    background:
-        linear-gradient(
-            rgba(8, 11, 24, 0.86),
-            rgba(8, 11, 24, 0.95)
-        );
+.world-map-section,
+.region-exploration-section,
+.location-exploration-section,
+.puzzle-section,
+.mystery-section,
+.journal-section,
+.inventory-section,
+.character-section,
+.lore-section,
+.transformation-section,
+.ending-section {
+    width: 100%;
+    padding: 90px 7%;
 }
 
-.world-intro {
-    max-width: 650px;
+.section-heading {
+    max-width: 800px;
     margin: 0 auto 45px;
     text-align: center;
 }
 
-.world-intro h3 {
-    font-family: var(--heading-font);
+.section-eyebrow,
+.card-eyebrow {
+    color: var(--gold);
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+}
+
+.section-heading h2 {
+    margin-top: 12px;
+    font-family: var(--serif);
+    font-size: clamp(32px, 5vw, 48px);
     color: var(--gold-light);
-
-    font-size: 23px;
-    margin-bottom: 12px;
+    font-weight: normal;
 }
 
-.world-intro p {
-    color: var(--text-muted);
-    font-size: 14px;
+.section-heading p {
+    margin-top: 15px;
+    color: var(--muted);
 }
 
 
-/* ================= REGION GRID ================= */
+/* ---------- 6. WORLD MAP / ATLAS ---------- */
 
-.region-grid {
-    max-width: 1250px;
+.atlas-container {
+    max-width: 1100px;
     margin: auto;
-
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-
-    gap: 28px;
+    padding: 20px;
 }
 
-.region-card {
+.atlas-map {
+    min-height: 650px;
     position: relative;
     overflow: hidden;
-
-    background: var(--bg-card);
-    border: 1px solid var(--border);
-
-    border-radius: 10px;
-    padding: 22px;
-
-    text-align: center;
-
-    box-shadow: var(--shadow);
-    transition: 0.4s ease;
+    padding: 60px 45px;
+    border: 2px solid rgba(215, 184, 117, 0.55);
+    border-radius: 8px;
+    background:
+        linear-gradient(
+            rgba(14, 16, 29, 0.55),
+            rgba(14, 16, 29, 0.7)
+        ),
+        radial-gradient(
+            ellipse at center,
+            #514432,
+            #272437 65%,
+            #15182a
+        );
+    box-shadow:
+        inset 0 0 80px rgba(0, 0, 0, 0.65),
+        var(--shadow);
 }
 
-.region-card:hover {
-    transform: translateY(-8px);
-
-    border-color: var(--gold);
-    box-shadow: 0 15px 35px rgba(216, 182, 106, 0.12);
+.atlas-map::before {
+    content: "";
+    position: absolute;
+    inset: 16px;
+    border: 1px solid rgba(215, 184, 117, 0.3);
+    pointer-events: none;
 }
 
-.region-image {
-    width: 100%;
-    height: 210px;
-
-    object-fit: cover;
-    border-radius: 7px;
-
-    margin-bottom: 20px;
+.atlas-decoration {
+    position: absolute;
+    inset: 35px;
+    border: 1px dashed rgba(215, 184, 117, 0.15);
+    pointer-events: none;
 }
 
-.region-symbol {
+.atlas-compass {
+    position: absolute;
+    top: 30px;
+    right: 35px;
     color: var(--gold);
-    font-size: 28px;
-    margin-bottom: 12px;
+    font-size: 42px;
+    opacity: 0.8;
 }
 
-.region-card h3 {
-    font-family: var(--heading-font);
-    font-size: 19px;
-
+.atlas-title {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    margin-bottom: 45px;
+    font-family: var(--serif);
+    font-size: 27px;
+    letter-spacing: 5px;
     color: var(--gold-light);
+}
+
+.region-markers {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 35px 20px;
+    max-width: 900px;
+    margin: auto;
+}
+
+.region-marker,
+.region-card {
+    min-height: 135px;
+    padding: 18px 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    gap: 9px;
+    color: var(--text);
+    background: rgba(10, 13, 27, 0.76);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    transition: 0.3s;
+}
+
+.region-marker:hover,
+.region-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--gold-light);
+    background: rgba(48, 42, 63, 0.95);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.region-marker img,
+.region-card img {
+    width: 65px;
+    height: 65px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 1px solid var(--gold);
+}
+
+.region-marker h3,
+.region-card h3 {
+    font-family: var(--serif);
+    color: var(--gold-light);
+    font-size: 17px;
+    font-weight: normal;
+}
+
+.region-marker p,
+.region-card p {
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.map-legend {
+    position: relative;
+    z-index: 2;
+    margin-top: 45px;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.legend-symbol {
+    color: var(--gold);
+    margin-right: 7px;
+}
+
+
+/* ---------- 7. REGION EXPLORATION ---------- */
+
+.region-exploration-section {
+    background: rgba(9, 13, 29, 0.65);
+}
+
+.region-progress {
+    max-width: 750px;
+    margin: 0 auto 35px;
+}
+
+.progress-heading {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    color: var(--gold-light);
+    font-size: 13px;
     margin-bottom: 10px;
 }
 
-.region-card p {
-    color: var(--text-muted);
-    font-size: 13px;
-    margin-bottom: 15px;
+.progress-track {
+    height: 8px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    overflow: hidden;
 }
 
-.region-card button {
-    margin-top: 12px;
+.progress-fill {
+    width: 0;
+    height: 100%;
+    background: linear-gradient(90deg, #8973c7, var(--gold));
+    border-radius: inherit;
+    transition: width 0.5s ease;
 }
 
-
-/* ================= REGION EXPLORATION ================= */
-
-.region-exploration-section,
-.location-exploration-section,
-.puzzle-section {
-    min-height: 70vh;
-    background: rgba(8, 11, 24, 0.95);
-
+.location-heading {
+    margin: 35px 0 25px;
     text-align: center;
-}
-
-.region-content,
-.location-content,
-.puzzle-content {
-    max-width: 850px;
-    margin: 30px auto;
-
-    padding: 35px;
-
-    background: var(--bg-card);
-    border: 1px solid var(--border);
-
-    border-radius: 10px;
-    box-shadow: var(--shadow);
+    font-family: var(--serif);
+    color: var(--gold-light);
+    font-size: 28px;
+    font-weight: normal;
 }
 
 .location-grid {
-    max-width: 1100px;
-    margin: 35px auto;
-
+    max-width: 1050px;
+    margin: auto;
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 22px;
 }
 
 .location-card {
-    background: var(--bg-card);
+    overflow: hidden;
+    background: var(--surface);
     border: 1px solid var(--border);
-
-    padding: 25px;
-    border-radius: 9px;
-
+    border-radius: 7px;
     transition: 0.3s;
 }
 
 .location-card:hover {
-    border-color: var(--gold);
     transform: translateY(-5px);
+    border-color: var(--gold);
+}
+
+.location-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+.location-card-content {
+    padding: 20px;
 }
 
 .location-card h3 {
+    font-family: var(--serif);
     color: var(--gold-light);
-    font-family: var(--heading-font);
+    font-size: 21px;
 }
 
 .location-card p {
-    color: var(--text-muted);
+    margin-top: 8px;
+    color: var(--muted);
     font-size: 13px;
 }
 
+.section-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 35px;
+}
+
+.secondary-btn {
+    padding: 11px 25px;
+    color: var(--gold-light);
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    transition: 0.3s;
+}
+
+.secondary-btn:hover {
+    background: rgba(215, 184, 117, 0.12);
+    border-color: var(--gold);
+}
+
+
+/* ---------- 8. LOCATION EXPLORATION ---------- */
+
+.location-exploration-section {
+    background: rgba(16, 19, 39, 0.7);
+}
+
+.room-heading {
+    text-align: center;
+    font-family: var(--serif);
+    color: var(--gold-light);
+    font-size: 30px;
+    margin-bottom: 25px;
+}
+
 .room-container {
-    max-width: 850px;
-    margin: 35px auto;
+    max-width: 950px;
+    min-height: 300px;
+    margin: auto;
+    padding: 35px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    box-shadow: var(--shadow);
+}
+
+.room-container img {
+    width: 100%;
+    max-height: 400px;
+    object-fit: cover;
+    border-radius: 5px;
+    margin-bottom: 25px;
+}
+
+.room-container h3 {
+    font-family: var(--serif);
+    color: var(--gold-light);
+    font-size: 25px;
+    margin-bottom: 12px;
+}
+
+.room-container p {
+    color: var(--muted);
 }
 
 .location-navigation {
     display: flex;
     justify-content: center;
-    gap: 20px;
     flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 25px;
 }
 
 
-/* ================= MYSTERY ================= */
+/* ---------- 9. PUZZLE SECTION ---------- */
+
+.puzzle-section {
+    background:
+        radial-gradient(
+            circle at center,
+            rgba(111, 83, 153, 0.15),
+            transparent 70%
+        );
+}
+
+.puzzle-content {
+    max-width: 750px;
+    margin: auto;
+    padding: 35px;
+    text-align: center;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+.puzzle-content h3 {
+    font-family: var(--serif);
+    color: var(--gold-light);
+    font-size: 28px;
+}
+
+.puzzle-content p {
+    margin-top: 15px;
+    color: var(--muted);
+}
+
+.puzzle-content input {
+    width: 100%;
+    max-width: 450px;
+    padding: 13px;
+    margin-top: 25px;
+    color: var(--text);
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    outline: none;
+}
+
+.puzzle-content input:focus {
+    border-color: var(--gold);
+}
+
+
+/* ---------- 10. MYSTERY DISCOVERY ---------- */
 
 .mystery-section {
-    background: rgba(12, 16, 34, 0.92);
+    background: rgba(12, 16, 34, 0.8);
 }
 
 .mystery-card {
-    max-width: 650px;
+    max-width: 750px;
     margin: auto;
-
-    padding: 45px 35px;
-
+    padding: 40px;
     text-align: center;
-
-    background: var(--bg-card);
+    background: var(--surface);
     border: 1px solid var(--border);
-
-    border-radius: 12px;
+    border-radius: 8px;
     box-shadow: var(--shadow);
 }
 
 .mystery-symbol {
-    font-size: 50px;
+    margin: 20px 0;
+    font-size: 55px;
     color: var(--gold);
-    margin-bottom: 20px;
 }
 
 .mystery-card h3 {
-    font-family: var(--heading-font);
-    font-size: 23px;
-
+    font-family: var(--serif);
+    font-size: 28px;
     color: var(--gold-light);
-    margin-bottom: 15px;
-}
-
-.mystery-card p {
-    color: var(--text-muted);
 }
 
 .message-text {
-    color: var(--gold-light);
-    margin-top: 15px;
-    font-size: 13px;
+    margin-top: 20px;
+    color: var(--muted);
 }
 
 
-/* ================= MEMORY JOURNAL ================= */
+/* ---------- 11. MEMORY JOURNAL ---------- */
 
 .journal-section {
-    background: rgba(8, 11, 24, 0.93);
+    background: rgba(22, 20, 40, 0.65);
 }
 
 .journal-card {
-    max-width: 700px;
+    max-width: 850px;
     margin: auto;
-
     padding: 35px;
-
-    background: var(--bg-card);
+    background: var(--surface);
     border: 1px solid var(--border);
-
-    border-radius: 10px;
-}
-
-.journal-card label {
-    display: block;
-    color: var(--gold-light);
-
-    margin-bottom: 12px;
-    font-size: 14px;
+    border-radius: 8px;
 }
 
 .journal-card textarea {
     width: 100%;
-    min-height: 140px;
-
+    min-height: 130px;
     resize: vertical;
-
-    background: rgba(5, 8, 20, 0.85);
-    color: var(--text);
-
-    border: 1px solid var(--border);
-    border-radius: 6px;
-
+    margin-top: 20px;
     padding: 15px;
+    color: var(--text);
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--border);
+    border-radius: 5px;
     outline: none;
 }
 
@@ -565,362 +724,298 @@ section {
     border-color: var(--gold);
 }
 
-.journal-card textarea::placeholder {
-    color: #777b8a;
-}
-
 .journal-entries {
-    max-width: 900px;
-    margin: 55px auto 0;
-}
-
-.journal-entries h3 {
-    color: var(--gold-light);
-    font-family: var(--heading-font);
-
-    text-align: center;
-    margin-bottom: 25px;
-}
-
-#memory-list {
+    margin-top: 25px;
     display: grid;
     gap: 15px;
 }
 
-.memory-entry {
-    background: var(--bg-card);
-    border: 1px solid var(--border);
-
-    border-radius: 7px;
-    padding: 20px;
-
-    color: var(--text-muted);
+.journal-entry {
+    padding: 18px;
+    background: rgba(255, 255, 255, 0.04);
+    border-left: 3px solid var(--gold);
+    border-radius: 4px;
+    color: var(--muted);
 }
 
 
-/* ================= INVENTORY ================= */
+/* ---------- 12. INVENTORY ---------- */
 
 .inventory-section {
-    background: rgba(13, 17, 34, 0.94);
+    background: rgba(8, 12, 27, 0.75);
 }
 
 .inventory-grid {
-    max-width: 1050px;
+    max-width: 950px;
     margin: auto;
-
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-
     gap: 20px;
 }
 
-.inventory-card {
-    padding: 25px 15px;
-
+.inventory-item {
+    min-height: 150px;
+    padding: 20px;
     text-align: center;
-
-    background: var(--bg-card);
+    background: var(--surface);
     border: 1px solid var(--border);
-
-    border-radius: 9px;
+    border-radius: 6px;
 }
 
-.inventory-card h3 {
+.inventory-item img {
+    width: 65px;
+    height: 65px;
+    object-fit: contain;
+    margin: 0 auto 12px;
+}
+
+.inventory-item h3 {
+    font-family: var(--serif);
     color: var(--gold-light);
-    font-family: var(--heading-font);
-    font-size: 15px;
+    font-size: 16px;
 }
 
 
-/* ================= CHARACTER ================= */
+/* ---------- 13. CHARACTER & LORE ---------- */
 
 .character-section {
-    background: rgba(8, 11, 24, 0.95);
+    background: rgba(20, 19, 39, 0.7);
 }
 
 .character-card {
     max-width: 850px;
     margin: auto;
-
     padding: 40px;
-
-    display: flex;
-    align-items: center;
-    gap: 35px;
-
-    background: var(--bg-card);
-    border: 1px solid var(--border);
-
-    border-radius: 12px;
-    box-shadow: var(--shadow);
-}
-
-.character-symbol {
-    min-width: 110px;
-    height: 110px;
-
     display: flex;
     align-items: center;
     justify-content: center;
+    gap: 35px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
 
-    border: 1px solid var(--gold-dark);
-    border-radius: 50%;
-
+.character-symbol {
+    width: 150px;
+    height: 150px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    font-size: 75px;
     color: var(--gold);
-    font-size: 48px;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    background: rgba(215, 184, 117, 0.06);
 }
 
 .character-info h3 {
-    font-family: var(--heading-font);
-    color: var(--gold-light);
-
+    font-family: var(--serif);
     font-size: 30px;
+    color: var(--gold-light);
 }
 
 .character-role {
-    color: var(--gold);
+    color: var(--purple);
     font-size: 13px;
-    margin-bottom: 15px;
+    letter-spacing: 2px;
 }
 
-.character-info p:last-child {
-    color: var(--text-muted);
-    font-size: 14px;
-}
-
-.lore-content {
-    max-width: 850px;
-    margin: 55px auto 0;
-
-    text-align: center;
-}
-
-.lore-content h3 {
-    font-family: var(--heading-font);
-    color: var(--gold-light);
-
-    font-size: 23px;
-    margin-bottom: 20px;
-}
-
-.lore-content p {
-    color: var(--text-muted);
-    margin-bottom: 15px;
+.character-info p {
+    margin-top: 12px;
+    color: var(--muted);
 }
 
 
-/* ================= LORE ================= */
+/* ---------- 14. LORE ---------- */
 
 .lore-section {
-    background: rgba(12, 16, 34, 0.95);
+    background: rgba(9, 13, 29, 0.8);
 }
 
 .lore-grid {
-    max-width: 1100px;
+    max-width: 1000px;
     margin: auto;
-
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 22px;
+    gap: 20px;
 }
 
 .lore-card {
-    background: var(--bg-card);
+    padding: 25px;
+    background: var(--surface);
     border: 1px solid var(--border);
-
-    padding: 30px;
-    border-radius: 9px;
+    border-radius: 6px;
 }
 
 .lore-card h3 {
-    font-family: var(--heading-font);
+    font-family: var(--serif);
+    font-size: 21px;
     color: var(--gold-light);
-
-    margin-bottom: 12px;
 }
 
 .lore-card p {
-    color: var(--text-muted);
-    font-size: 13px;
+    margin-top: 10px;
+    color: var(--muted);
+    font-size: 14px;
 }
 
 
-/* ================= TRANSFORMATION ================= */
+/* ---------- 15. WORLD TRANSFORMATION ---------- */
 
 .transformation-section {
     background:
-        linear-gradient(
-            rgba(8, 11, 24, 0.85),
-            rgba(8, 11, 24, 0.95)
+        radial-gradient(
+            ellipse at center,
+            rgba(143, 114, 194, 0.15),
+            transparent 70%
         );
 }
 
 .transformation-card {
-    max-width: 700px;
+    max-width: 800px;
     margin: auto;
-
-    padding: 50px 30px;
-
+    padding: 40px;
     text-align: center;
-
-    background: var(--bg-card);
+    background: var(--surface);
     border: 1px solid var(--border);
-
-    border-radius: 12px;
+    border-radius: 8px;
 }
 
 .transformation-symbol {
-    font-size: 48px;
+    font-size: 60px;
     color: var(--gold);
-
-    margin-bottom: 20px;
+    margin-bottom: 15px;
 }
 
-#world-message {
-    color: var(--text);
-    font-size: 16px;
+.restoration-progress {
+    max-width: 600px;
+    margin: 25px auto 0;
 }
 
 
-/* ================= ENDING ================= */
+/* ---------- 16. ENDING ---------- */
 
 .ending-section {
     min-height: 75vh;
-
     display: flex;
-    align-items: center;
     justify-content: center;
-
+    align-items: center;
     text-align: center;
-
     background:
-        linear-gradient(
-            rgba(5, 8, 20, 0.65),
-            rgba(5, 8, 20, 0.94)
+        radial-gradient(
+            ellipse at center,
+            rgba(115, 94, 167, 0.22),
+            transparent 65%
         );
-
-    border-top: 1px solid var(--border);
 }
 
 .ending-content {
     max-width: 750px;
 }
 
-.ending-content h2 {
-    font-family: var(--heading-font);
-    font-size: clamp(35px, 6vw, 58px);
+.ending-symbol {
+    font-size: 75px;
+    color: var(--gold);
+}
 
+.ending-content h2 {
+    margin: 20px 0;
+    font-family: var(--serif);
+    font-size: clamp(40px, 7vw, 65px);
     color: var(--gold-light);
-    margin-bottom: 25px;
 }
 
 .ending-content p {
-    color: var(--text-muted);
-    margin-bottom: 17px;
-    font-size: 14px;
+    color: var(--muted);
+    margin-top: 15px;
 }
 
-.ending-content .ending-highlight {
+.ending-highlight {
     color: var(--gold-light);
-    font-family: var(--heading-font);
-    font-size: 18px;
-
-    margin-top: 30px;
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 21px;
 }
 
 .ending-signature {
-    color: var(--gold) !important;
-    margin-top: 25px;
+    margin-top: 35px;
+    color: var(--gold);
+    letter-spacing: 3px;
 }
 
 
-/* ================= FOOTER ================= */
+/* ---------- 17. FOOTER ---------- */
 
 .main-footer {
-    background: #060813;
+    padding: 45px 7%;
+    background: rgba(5, 7, 17, 0.95);
     border-top: 1px solid var(--border);
+}
 
-    padding: 55px 20px;
-    text-align: center;
+.footer-content {
+    max-width: 1100px;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 25px;
 }
 
 .footer-content h2 {
-    font-family: var(--heading-font);
+    font-family: var(--serif);
     color: var(--gold-light);
-
-    font-size: 27px;
-    letter-spacing: 5px;
-}
-
-.footer-content > p {
-    color: var(--text-muted);
-    font-size: 12px;
-    margin-top: 10px;
+    letter-spacing: 4px;
 }
 
 .footer-links {
     display: flex;
-    justify-content: center;
-
-    gap: 30px;
     flex-wrap: wrap;
-
-    margin: 25px 0;
+    gap: 20px;
 }
 
 .footer-links a {
-    color: var(--text-muted);
-    font-size: 12px;
+    color: var(--muted);
+    font-size: 13px;
     transition: 0.3s;
 }
 
 .footer-links a:hover {
-    color: var(--gold-light);
+    color: var(--gold);
 }
 
 .copyright {
-    color: #777b8a !important;
-    font-size: 11px !important;
+    width: 100%;
+    margin-top: 20px;
+    text-align: center;
+    color: #858595;
+    font-size: 12px;
 }
 
 
-/* ================= TOAST ================= */
+/* ---------- 18. TOAST MESSAGE ---------- */
 
 .toast {
     position: fixed;
+    z-index: 2000;
     bottom: 25px;
     right: 25px;
-
     max-width: 320px;
-
-    padding: 15px 22px;
-
-    background: #171d31;
-    border: 1px solid var(--gold-dark);
-
-    color: var(--gold-light);
-    border-radius: 6px;
-
+    padding: 14px 22px;
+    color: var(--text);
+    background: #25243b;
+    border: 1px solid var(--gold);
+    border-radius: 5px;
     box-shadow: var(--shadow);
-    z-index: 2000;
-
-    opacity: 0;
-    pointer-events: none;
-
-    transition: opacity 0.3s ease;
-}
-
-.toast.show {
-    opacity: 1;
 }
 
 
-/* ================= ANIMATIONS ================= */
+/* ---------- 19. ANIMATIONS ---------- */
 
-@keyframes fadeUp {
+@keyframes fadeIn {
     from {
         opacity: 0;
-        transform: translateY(25px);
+        transform: translateY(15px);
     }
 
     to {
@@ -929,16 +1024,35 @@ section {
     }
 }
 
+.hero-content,
+.section-heading {
+    animation: fadeIn 1s ease both;
+}
 
-/* ================= TABLET ================= */
+@keyframes softGlow {
+    0%, 100% {
+        text-shadow: 0 0 10px rgba(215, 184, 117, 0.15);
+    }
+
+    50% {
+        text-shadow: 0 0 25px rgba(215, 184, 117, 0.4);
+    }
+}
+
+.logo {
+    animation: softGlow 4s ease-in-out infinite;
+}
+
+
+/* ---------- 20. RESPONSIVE DESIGN ---------- */
 
 @media (max-width: 900px) {
 
-    section {
-        padding: 80px 5%;
+    .region-markers {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    .region-grid {
+    .location-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
@@ -946,20 +1060,19 @@ section {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
+    .atlas-map {
+        min-height: 750px;
+    }
 }
 
-
-/* ================= MOBILE ================= */
-
-@media (max-width: 600px) {
+@media (max-width: 650px) {
 
     .header-container {
-        padding: 15px 20px;
+        min-height: 68px;
     }
 
     .logo {
-        font-size: 21px;
-        letter-spacing: 3px;
+        font-size: 22px;
     }
 
     .menu-toggle {
@@ -968,19 +1081,14 @@ section {
 
     .main-nav {
         display: none;
-
         position: absolute;
-        top: 100%;
+        top: 68px;
         left: 0;
-
-        width: 100%;
-
+        right: 0;
+        padding: 25px;
         flex-direction: column;
-        gap: 0;
-
-        padding: 15px 0;
-
-        background: rgba(7, 10, 23, 0.98);
+        gap: 20px;
+        background: rgba(7, 10, 24, 0.98);
         border-bottom: 1px solid var(--border);
     }
 
@@ -988,48 +1096,72 @@ section {
         display: flex;
     }
 
-    .main-nav a {
-        width: 100%;
-        text-align: center;
-        padding: 13px;
-    }
-
-    section {
-        padding: 65px 6%;
-    }
-
     .hero-section {
-        min-height: 75vh;
+        min-height: 78vh;
+        padding: 80px 6%;
     }
 
-    .hero-content h1 {
-        letter-spacing: 5px;
+    .hero-section h1 {
+        letter-spacing: 6px;
     }
 
-    .hero-description {
-        font-size: 14px;
+    .world-map-section,
+    .region-exploration-section,
+    .location-exploration-section,
+    .puzzle-section,
+    .mystery-section,
+    .journal-section,
+    .inventory-section,
+    .character-section,
+    .lore-section,
+    .transformation-section,
+    .ending-section {
+        padding: 65px 5%;
     }
 
-    .hero-subtitle {
+    .atlas-container {
+        padding: 0;
+    }
+
+    .atlas-map {
+        padding: 65px 15px 35px;
+        min-height: 900px;
+    }
+
+    .atlas-title {
+        font-size: 19px;
         letter-spacing: 3px;
     }
 
-    .region-grid {
-        grid-template-columns: 1fr;
+    .atlas-compass {
+        font-size: 30px;
+        top: 20px;
+        right: 20px;
     }
 
-    .region-image {
-        height: 220px;
+    .region-markers {
+        gap: 18px 10px;
     }
 
-    .location-grid {
-        grid-template-columns: 1fr;
+    .region-marker {
+        min-height: 130px;
+        padding: 12px 5px;
     }
 
-    .inventory-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+    .region-marker img {
+        width: 52px;
+        height: 52px;
     }
 
+    .region-marker h3 {
+        font-size: 14px;
+    }
+
+    .region-marker p {
+        font-size: 10px;
+    }
+
+    .location-grid,
     .lore-grid {
         grid-template-columns: 1fr;
     }
@@ -1037,20 +1169,30 @@ section {
     .character-card {
         flex-direction: column;
         text-align: center;
-
-        padding: 30px 20px;
+        padding: 25px;
     }
 
-    .journal-card {
-        padding: 25px 18px;
+    .character-symbol {
+        width: 120px;
+        height: 120px;
+        font-size: 60px;
     }
 
-    .mystery-card {
-        padding: 35px 20px;
+    .room-container,
+    .journal-card,
+    .mystery-card,
+    .puzzle-content,
+    .transformation-card {
+        padding: 22px;
+    }
+
+    .footer-content {
+        flex-direction: column;
+        text-align: center;
     }
 
     .footer-links {
-        gap: 18px;
+        justify-content: center;
     }
 
     .toast {
@@ -1059,9 +1201,24 @@ section {
         bottom: 15px;
         max-width: none;
     }
-
 }
 
+@media (max-width: 380px) {
 
-/* ================= END ================= */
+    .region-markers {
+        grid-template-columns: 1fr 1fr;
+        gap: 12px 8px;
+    }
 
+    .region-marker {
+        min-height: 115px;
+    }
+
+    .region-marker h3 {
+        font-size: 12px;
+    }
+
+    .inventory-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}

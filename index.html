@@ -1,247 +1,201 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#090d1e">
-<title>MYTHICA – A World That Remembers You</title>
-<link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080b18">
+  <meta name="description" content="MYTHICA - A World That Remembers You. Explore eight forgotten fantasy realms, discover clues and recover lost artifacts.">
+
+  <title>MYTHICA – A World That Remembers You</title>
+
+  <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
-<header class="site-header">
-  <a class="brand" href="#home" aria-label="MYTHICA home">
-    MYTHICA<span>✦</span>
-  </a>
+  <!-- Background overlay -->
+  <div class="background-overlay"></div>
 
-  <nav>
-    <a href="#world-map">World Map</a>
-    <a href="#journal">Memory Journal</a>
-    <a href="#inventory">Inventory</a>
-    <a href="#character">Lore</a>
-  </nav>
+  <!-- Header -->
+  <header class="site-header">
+    <a href="#" class="logo">MYTHICA</a>
 
-  <div class="header-progress">
-    <span id="header-progress">0 / 8 artifacts</span>
-    <div class="progress-track">
-      <i id="header-progress-bar"></i>
-    </div>
-  </div>
-</header>
+    <nav class="main-nav">
+      <a href="#home">Home</a>
+      <a href="#world">Worlds</a>
+      <a href="#about">About</a>
+    </nav>
 
-<main>
-
-  <!-- HOME -->
-  <section class="hero" id="home">
-    <p class="eyebrow">AN INTERACTIVE FANTASY ADVENTURE</p>
-
-    <h1>
-      A World That<br>
-      <em>Remembers You</em>
-    </h1>
-
-    <p class="hero-copy">
-      Eight forgotten realms. Forty places to explore.
-      One story waiting to be remembered.
-    </p>
-
-    <button class="primary-btn" id="begin-btn">
-      ENTER MYTHICA <span>✦</span>
+    <button class="menu-button" id="menuButton" aria-label="Open menu">
+      ☰
     </button>
+  </header>
 
-    <p class="hint">
-      Explore • Discover • Restore • Remember
-    </p>
-  </section>
+  <main>
 
-  <!-- WORLD MAP -->
-  <section class="page-section" id="world-map">
-    <div class="section-heading">
-      <p class="eyebrow">THE LIVING WORLD</p>
-      <h2>Choose Your Realm</h2>
-      <p>
-        Every region holds five places, four ancient clues
-        and one missing artifact.
+    <!-- Home Section -->
+    <section class="hero-section" id="home">
+      <p class="eyebrow">A FANTASY EXPLORATION ADVENTURE</p>
+
+      <h1>MYTHICA</h1>
+
+      <h2>A World That Remembers You</h2>
+
+      <p class="hero-description">
+        Eight forgotten realms. Lost memories. Ancient secrets.
+        Your journey begins where the forgotten stories remain.
       </p>
-    </div>
 
-    <div class="world-summary">
-      <span id="world-summary">0 of 8 artifacts restored</span>
-      <span id="world-percent">0%</span>
-    </div>
+      <a href="#world" class="explore-button">
+        Explore the Realms
+      </a>
+    </section>
 
-    <div class="progress-track large">
-      <i id="world-progress-bar"></i>
-    </div>
+    <!-- World Section -->
+    <section class="world-section" id="world">
 
-    <div class="region-grid" id="region-grid"></div>
-  </section>
-
-  <!-- REGION EXPLORATION -->
-  <section class="page-section hidden" id="region-view">
-    <button class="text-btn back-world">
-      ← WORLD MAP
-    </button>
-
-    <div id="region-content"></div>
-  </section>
-
-  <!-- LOCATION EXPLORATION -->
-  <section class="page-section hidden" id="location-view">
-    <button class="text-btn back-region">
-      ← BACK TO REGION
-    </button>
-
-    <div id="location-content"></div>
-  </section>
-
-  <!-- PUZZLE -->
-  <section class="page-section hidden" id="puzzle-view">
-    <button class="text-btn back-location">
-      ← BACK TO EXPLORATION
-    </button>
-
-    <div id="puzzle-content"></div>
-  </section>
-
-  <!-- MEMORY JOURNAL -->
-  <section class="page-section" id="journal">
-    <div class="section-heading">
-      <p class="eyebrow">YOUR PERSONAL CHRONICLE</p>
-      <h2>Memory Journal</h2>
-      <p>
-        Eight regional memories are waiting to be recovered.
-        Your own notes are saved on this device.
-      </p>
-    </div>
-
-    <div class="journal-layout">
-
-      <div class="journal-regions" id="journal-regions"></div>
-
-      <div class="journal-write panel">
-        <p class="eyebrow">TRAVELER'S NOTES</p>
-        <h3>Record a Discovery</h3>
-
-        <label for="memory-region">Region</label>
-        <select id="memory-region"></select>
-
-        <label for="memory-input">Your memory</label>
-        <textarea
-          id="memory-input"
-          placeholder="Write what you discovered, noticed or learned..."
-        ></textarea>
-
-        <button class="primary-btn" id="save-memory">
-          SAVE MEMORY
-        </button>
-
-        <p
-          class="status-message"
-          id="memory-message"
-          aria-live="polite"
-        ></p>
-
-        <div id="memory-list" class="memory-list"></div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- INVENTORY -->
-  <section class="page-section" id="inventory">
-    <div class="section-heading">
-      <p class="eyebrow">WHAT YOU HAVE FOUND</p>
-      <h2>Artifact Inventory</h2>
-      <p>
-        Every recovered relic becomes part of your collection.
-      </p>
-    </div>
-
-    <div id="inventory-grid" class="inventory-grid"></div>
-  </section>
-
-  <!-- CHARACTER AND LORE -->
-  <section class="page-section" id="character">
-    <div class="section-heading">
-      <p class="eyebrow">THE KEEPER'S TALE</p>
-      <h2>Character & Lore</h2>
-    </div>
-
-    <div class="lore-panel panel">
-      <div class="sigil">✧</div>
-
-      <div>
-        <p class="eyebrow">THE LAST MEMORY KEEPER</p>
-        <h3>AEREN</h3>
-
+      <div class="section-heading">
+        <p class="eyebrow">DISCOVER THE UNKNOWN</p>
+        <h2>The Eight Realms</h2>
         <p>
-          Aeren guards the stories that time tried to erase.
-          He cannot solve the mysteries for you, but he can
-          remind you that every clue is a fragment of a much
-          larger truth.
-        </p>
-
-        <p class="quote">
-          “A world is not lost while someone remembers its name.”
+          Every world holds a forgotten memory.
+          Every journey reveals a hidden truth.
         </p>
       </div>
-    </div>
-  </section>
 
-  <!-- WORLD RESTORATION AND ENDING -->
-  <section class="page-section transformation" id="transformation">
-    <div class="section-heading">
-      <p class="eyebrow">THE WORLD REMEMBERS</p>
-      <h2>World Restoration</h2>
+      <div class="regions-grid" id="regionsGrid">
 
-      <p id="ending-progress">
-        The eight relics are scattered across Mythica.
-        Recover them to restore the world.
-      </p>
-    </div>
+        <!-- Eldoria -->
+        <article class="region-card">
+          <img src="eldoria.png.jpeg" alt="Eldoria - The Forgotten Kingdom">
+          <div class="region-content">
+            <h3>Eldoria</h3>
+            <p>The Forgotten Kingdom</p>
+            <button class="region-explore" data-region="eldoria">
+              Explore Realm
+            </button>
+          </div>
+        </article>
 
-    <div class="restoration-grid" id="restoration-grid"></div>
+        <!-- Mystwood -->
+        <article class="region-card">
+          <img src="mystwood.png.jpeg" alt="Mystwood - The Whispering Forest">
+          <div class="region-content">
+            <h3>Mystwood</h3>
+            <p>The Whispering Forest</p>
+            <button class="region-explore" data-region="mystwood">
+              Explore Realm
+            </button>
+          </div>
+        </article>
 
-    <div class="ending-card hidden" id="ending-card">
-      <p class="eyebrow">THE FINAL CHAPTER</p>
+        <!-- Frostvale -->
+        <article class="region-card">
+          <img src="frostvale.png.jpeg" alt="Frostvale - The Silent Realm">
+          <div class="region-content">
+            <h3>Frostvale</h3>
+            <p>The Silent Realm</p>
+            <button class="region-explore" data-region="frostvale">
+              Explore Realm
+            </button>
+          </div>
+        </article>
 
-      <h2>The Last Memory</h2>
+        <!-- Aetheria -->
+        <article class="region-card">
+          <img src="aetheria.png.jpeg" alt="Aetheria - The Sky of Secrets">
+          <div class="region-content">
+            <h3>Aetheria</h3>
+            <p>The Sky of Secrets</p>
+            <button class="region-explore" data-region="aetheria">
+              Explore Realm
+            </button>
+          </div>
+        </article>
 
+        <!-- Abyssora -->
+        <article class="region-card">
+          <img src="Abyssora_ Pearl of the Sunken Kingdom.png" alt="Abyssora">
+          <div class="region-content">
+            <h3>Abyssora</h3>
+            <p>The Kingdom Beneath</p>
+            <button class="region-explore" data-region="abyssora">
+              Explore Realm
+            </button>
+          </div>
+        </article>
+
+        <!-- Emberfall -->
+        <article class="region-card">
+          <img src="Emberfall_ Citadel of Flame.png" alt="Emberfall">
+          <div class="region-content">
+            <h3>Emberfall</h3>
+            <p>The Land of Eternal Flame</p>
+            <button class="region-explore" data-region="emberfall">
+              Explore Realm
+            </button>
+          </div>
+        </article>
+
+        <!-- Moonveil -->
+        <article class="region-card">
+          <img src="Moonlit Fantasy Palace and Floating Isles.png" alt="Moonveil">
+          <div class="region-content">
+            <h3>Moonveil</h3>
+            <p>The Realm of Dreams</p>
+            <button class="region-explore" data-region="moonveil">
+              Explore Realm
+            </button>
+          </div>
+        </article>
+
+        <!-- Solmara -->
+        <article class="region-card">
+          <img src="salmora.png.jpeg" alt="Solmara">
+          <div class="region-content">
+            <h3>Solmara</h3>
+            <p>The Kingdom of Light</p>
+            <button class="region-explore" data-region="solmara">
+              Explore Realm
+            </button>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- Region Explorer -->
+    <section class="explorer-section" id="explorer">
+      <div id="regionDetails">
+        <p class="eyebrow">YOUR ADVENTURE</p>
+        <h2>Choose a Realm to Begin</h2>
+        <p>
+          Select any realm above to discover its forgotten locations.
+        </p>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about-section" id="about">
+      <p class="eyebrow">THE STORY OF MYTHICA</p>
+      <h2>Every World Holds a Memory</h2>
       <p>
-        You brought the eight forgotten memories home.
-        The realms are connected once more, and Mythica
-        remembers its story because you chose to listen.
+        Explore mysterious locations, discover hidden clues,
+        solve ancient puzzles and recover the lost artifacts.
       </p>
+    </section>
 
-      <div class="ending-sigil">✦</div>
+  </main>
 
-      <p class="quote">
-        “The end of one journey is the beginning of every story remembered.”
-      </p>
+  <!-- Footer -->
+  <footer class="site-footer">
+    <h2>MYTHICA</h2>
+    <p>A World That Remembers You</p>
+    <p>© 2026 MYTHICA. All rights reserved.</p>
+  </footer>
 
-      <button class="primary-btn" id="return-world">
-        RETURN TO THE REALM
-      </button>
-    </div>
-  </section>
-
-</main>
-
-<footer>
-  <span>MYTHICA</span>
-  <p>Discover • Explore • Remember</p>
-  <small>© 2026 MYTHICA — A World That Remembers You</small>
-</footer>
-
-<div
-  class="toast"
-  id="toast"
-  role="status"
-  aria-live="polite"
-></div>
-
-<script src="script.js"></script>
+  <script src="script.js"></script>
 
 </body>
 </html>

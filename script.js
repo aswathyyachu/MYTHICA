@@ -1,3 +1,4 @@
+
 /* ==========================================
    MYTHICA 2.0
    A World That Remembers You
@@ -1002,4 +1003,5 @@ document.getElementById("puzzle-content").addEventListener("keydown", event => {
 
 updateAll();
 
-console.log("MYTHICA 2.0 initialized successfully."); 
+console.log("MYTHICA 2.0 initialized successfully.");
+

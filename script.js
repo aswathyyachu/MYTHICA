@@ -1,1007 +1,1009 @@
 
-/* ==========================================
-   MYTHICA 2.0
-   A World That Remembers You
-========================================== */
 
 "use strict";
 
-/* ---------- REGION DATA ---------- */
+/* =====================================================
+   MYTHICA – A WORLD THAT REMEMBERS YOU
+   Complete Website Interaction Script
+===================================================== */
+
+const SAVE_KEY = "mythica_2_0_save";
+
+/* ================= REGION DATA ================= */
 
 const regions = [
-  {
-    id: "eldoria",
-    name: "Eldoria",
-    subtitle: "The Forgotten Kingdom",
-    symbol: "♛",
-    description: "An ancient kingdom where forgotten kings and lost memories sleep.",
-    artifact: "The Lost Crown",
-    artifactSymbol: "♕",
-    answer: "crown",
-    locations: [
-      "Royal Gate",
-      "Sunken Archive",
-      "Crown Hall",
-      "Forgotten Chapel",
-      "Mirror Gallery"
-    ],
-    lore: "Eldoria once stood as the heart of Mythica. Its final king disappeared, leaving behind a crown that remembers every ruler.",
-    clues: [
-      "The royal symbol rests where every journey begins.",
-      "The forgotten king once guarded a golden throne.",
-      "A crown belongs to the one who remembers the kingdom.",
-      "The lost relic carries the name of royalty."
-    ]
-  },
-  {
-    id: "mystwood",
-    name: "Mystwood",
-    subtitle: "The Whispering Forest",
-    symbol: "❀",
-    description: "A living forest filled with ancient whispers and hidden paths.",
-    artifact: "The Emerald Heart",
-    artifactSymbol: "❇",
-    answer: "emerald",
-    locations: [
-      "Whispering Grove",
-      "Ancient Tree",
-      "Moonlit Pond",
-      "Hidden Sanctuary",
-      "Thorn Valley"
-    ],
-    lore: "Mystwood remembers every living thing. Deep within its roots lies a green heart that keeps the forest alive.",
-    clues: [
-      "The forest speaks through its oldest roots.",
-      "Life grows where the green light rests.",
-      "The heart of the forest is not made of flesh.",
-      "Look for the precious green stone."
-    ]
-  },
-  {
-    id: "frostvale",
-    name: "Frostvale",
-    subtitle: "The Silent Realm",
-    symbol: "❄",
-    description: "A frozen kingdom where time seems to have stopped.",
-    artifact: "The Frozen Crystal",
-    artifactSymbol: "❅",
-    answer: "crystal",
-    locations: [
-      "Frozen Gate",
-      "Silent Palace",
-      "Glacier Cavern",
-      "Winter Shrine",
-      "Icebound Tower"
-    ],
-    lore: "Frostvale was sealed beneath eternal winter. Its crystal holds the memory of the first snowfall.",
-    clues: [
-      "The coldest secret rests beneath the ice.",
-      "A clear treasure shines without a flame.",
-      "Winter guards a beautiful frozen object.",
-      "The relic is formed from pure crystal."
-    ]
-  },
-  {
-    id: "aetheria",
-    name: "Aetheria",
-    subtitle: "The Sky of Secrets",
-    symbol: "✧",
-    description: "Floating islands above the clouds conceal an ancient sky mystery.",
-    artifact: "The Star Compass",
-    artifactSymbol: "✦",
-    answer: "compass",
-    locations: [
-      "Cloud Harbour",
-      "Sky Temple",
-      "Star Observatory",
-      "Floating Library",
-      "Wind Bridge"
-    ],
-    lore: "Aetheria was built among the stars. Its compass once guided travellers through forgotten skies.",
-    clues: [
-      "The stars reveal directions to those who listen.",
-      "A traveller needs guidance across the sky.",
-      "The ancient instrument points beyond the clouds.",
-      "The relic is a compass guided by stars."
-    ]
-  },
-  {
-    id: "abyssora",
-    name: "Abyssora",
-    subtitle: "The Kingdom Beneath",
-    symbol: "♆",
-    description: "An underwater realm of forgotten temples and deep secrets.",
-    artifact: "The Ocean Pearl",
-    artifactSymbol: "◉",
-    answer: "pearl",
-    locations: [
-      "Coral Gate",
-      "Sunken Temple",
-      "Pearl Cavern",
-      "Tidal Garden",
-      "Deepwater Palace"
-    ],
-    lore: "Abyssora hides beneath endless waters. Its pearl carries the memory of the ocean.",
-    clues: [
-      "The sea keeps its brightest treasure hidden.",
-      "A precious sphere rests inside the deep.",
-      "The ocean protects a shining jewel.",
-      "The lost relic is a pearl."
-    ]
-  },
-  {
-    id: "emberfall",
-    name: "Emberfall",
-    subtitle: "The Land of Eternal Flame",
-    symbol: "♨",
-    description: "A volcanic realm where ancient fire still burns.",
-    artifact: "The Flame Core",
-    artifactSymbol: "🔥",
-    answer: "flame",
-    locations: [
-      "Ashen Gate",
-      "Molten Hall",
-      "Fire Temple",
-      "Lava Bridge",
-      "Ember Cavern"
-    ],
-    lore: "Emberfall was protected by an eternal flame. Its core contains the first spark of creation.",
-    clues: [
-      "A hidden spark survives beneath the ash.",
-      "The hottest treasure is not ordinary stone.",
-      "Fire protects the heart of this realm.",
-      "The missing relic is a flame core."
-    ]
-  },
-  {
-    id: "moonveil",
-    name: "Moonveil",
-    subtitle: "The Realm of Dreams",
-    symbol: "☾",
-    description: "A dreamlike land where reflections reveal forgotten truths.",
-    artifact: "The Dream Mirror",
-    artifactSymbol: "◈",
-    answer: "mirror",
-    locations: [
-      "Moon Gate",
-      "Dream Garden",
-      "Silver Palace",
-      "Reflection Lake",
-      "Night Observatory"
-    ],
-    lore: "Moonveil exists between dreams and memories. Its mirror reveals what the heart has forgotten.",
-    clues: [
-      "A reflection reveals more than an image.",
-      "Dreams hide behind a shining surface.",
-      "The truth appears when you look within.",
-      "The relic is a magical mirror."
-    ]
-  },
-  {
-    id: "solmara",
-    name: "Solmara",
-    subtitle: "The Kingdom of Light",
-    symbol: "☀",
-    description: "A golden realm blessed by the first light of dawn.",
-    artifact: "The Sun Relic",
-    artifactSymbol: "☼",
-    answer: "sun",
-    locations: [
-      "Golden Gate",
-      "Sun Temple",
-      "Dawn Garden",
-      "Light Cathedral",
-      "Radiant Tower"
-    ],
-    lore: "Solmara was the first realm to welcome the dawn. Its relic holds the memory of the sun.",
-    clues: [
-      "The first light rises above the horizon.",
-      "Warmth and brightness mark this realm.",
-      "The ancient treasure carries daylight.",
-      "The final relic is connected to the sun."
-    ]
-  }
+    {
+        id: "eldoria",
+        name: "Eldoria",
+        subtitle: "The Forgotten Kingdom",
+        symbol: "♛",
+        image: "eldoria.png.jpeg",
+        description: "An ancient kingdom where forgotten crowns and lost memories remain hidden beneath the silence of time.",
+        artifact: "Lost Crown",
+        artifactSymbol: "♛",
+        clues: [
+            "A crown remembers the ruler who never returned.",
+            "The oldest throne hides a forgotten promise.",
+            "A silent bell carries the kingdom's final message.",
+            "Only a remembered name can awaken the crown."
+        ],
+        locations: [
+            "The Royal Palace",
+            "The Forgotten Library",
+            "The Silent Courtyard",
+            "The Ancient Bridge",
+            "The Crown Chamber"
+        ],
+        puzzleQuestion: "I belong to a kingdom, yet I am not its land. I rest upon a ruler, yet I am not a throne. What am I?",
+        puzzleAnswer: "crown",
+        lore: "Eldoria was once ruled by a kingdom that believed memories were more precious than gold. Its final ruler disappeared, leaving only a crown behind."
+    },
+    {
+        id: "mystwood",
+        name: "Mystwood",
+        subtitle: "The Whispering Forest",
+        symbol: "❧",
+        image: "mystwood.png.jpeg",
+        description: "A mysterious forest filled with ancient trees, hidden paths and whispers from another age.",
+        artifact: "Emerald Heart",
+        artifactSymbol: "❧",
+        clues: [
+            "The oldest tree remembers every visitor.",
+            "A green light sleeps beneath the roots.",
+            "The forest speaks through leaves, not words.",
+            "The heart awakens when nature is remembered."
+        ],
+        locations: [
+            "The Whispering Grove",
+            "The Ancient Tree",
+            "The Hidden Waterfall",
+            "The Moonlit Path",
+            "The Emerald Sanctuary"
+        ],
+        puzzleQuestion: "I have roots but I am not a person. I have leaves but I am not a book. What am I?",
+        puzzleAnswer: "tree",
+        lore: "Mystwood is a forest that remembers every living thing that has ever walked beneath its branches. Its Emerald Heart protects the balance of nature."
+    },
+    {
+        id: "frostvale",
+        name: "Frostvale",
+        subtitle: "The Silent Realm",
+        symbol: "❄",
+        image: "frostvale.png.jpeg",
+        description: "A frozen realm where time seems still and ancient secrets sleep beneath endless snow.",
+        artifact: "Frozen Crystal",
+        artifactSymbol: "❄",
+        clues: [
+            "The coldest place holds the warmest memory.",
+            "Ice preserves what time tries to erase.",
+            "A frozen lake reflects a forgotten truth.",
+            "The crystal shines when silence is broken."
+        ],
+        locations: [
+            "The Frozen Castle",
+            "The Crystal Cave",
+            "The Silent Lake",
+            "The Snowfall Village",
+            "The Ice Sanctuary"
+        ],
+        puzzleQuestion: "I am made of water, but I am hard and cold. What am I?",
+        puzzleAnswer: "ice",
+        lore: "Frostvale became silent after an ancient winter covered the kingdom. Its Frozen Crystal preserves the memories of those who once lived there."
+    },
+    {
+        id: "aetheria",
+        name: "Aetheria",
+        subtitle: "The Sky of Secrets",
+        symbol: "✧",
+        image: "aetheria.png.jpeg",
+        description: "A kingdom above the clouds where floating islands guard the secrets of the stars.",
+        artifact: "Star Compass",
+        artifactSymbol: "✧",
+        clues: [
+            "The stars point toward a forgotten destination.",
+            "A floating island hides an ancient direction.",
+            "The sky remembers every lost traveller.",
+            "The compass follows memories, not north."
+        ],
+        locations: [
+            "The Floating Islands",
+            "The Celestial Tower",
+            "The Cloud Gardens",
+            "The Star Observatory",
+            "The Sky Temple"
+        ],
+        puzzleQuestion: "I guide travellers but I never walk. I show directions but have no voice. What am I?",
+        puzzleAnswer: "compass",
+        lore: "Aetheria floats above the clouds, connected by bridges of light. Its Star Compass once guided travellers through forgotten skies."
+    },
+    {
+        id: "abyssora",
+        name: "Abyssora",
+        subtitle: "The Kingdom Beneath",
+        symbol: "♆",
+        image: "Abyssora_ Pearl of the Sunken Kingdom.png",
+        description: "An underwater kingdom where ancient memories rest beneath the waves.",
+        artifact: "Ocean Pearl",
+        artifactSymbol: "♆",
+        clues: [
+            "The deepest water hides the brightest secret.",
+            "A forgotten palace sleeps beneath the sea.",
+            "The ocean carries stories through its tides.",
+            "The pearl remembers the kingdom above."
+        ],
+        locations: [
+            "The Sunken Palace",
+            "The Coral Gardens",
+            "The Forgotten Shipwreck",
+            "The Tide Temple",
+            "The Pearl Chamber"
+        ],
+        puzzleQuestion: "I live beneath the sea, shine without a flame and hide inside a shell. What am I?",
+        puzzleAnswer: "pearl",
+        lore: "Abyssora was a beautiful kingdom beneath the ocean. Its people protected the Ocean Pearl, a symbol of the memories carried by the sea."
+    },
+    {
+        id: "emberfall",
+        name: "Emberfall",
+        subtitle: "Land of Eternal Flame",
+        symbol: "♨",
+        image: "Emberfall_ Citadel of Flame.png",
+        description: "A land of glowing mountains, ancient fire temples and the everlasting power of flame.",
+        artifact: "Flame Core",
+        artifactSymbol: "♨",
+        clues: [
+            "A sleeping flame guards the oldest secret.",
+            "The mountain remembers its first spark.",
+            "Ashes preserve the story of what once burned.",
+            "The core awakens through remembrance."
+        ],
+        locations: [
+            "The Flame Citadel",
+            "The Ember Mountains",
+            "The Ashen Village",
+            "The Fire Temple",
+            "The Eternal Forge"
+        ],
+        puzzleQuestion: "I give warmth and light, but I disappear when I am gone. What am I?",
+        puzzleAnswer: "fire",
+        lore: "Emberfall was built around an eternal flame. Its Flame Core represents courage, renewal and the power to begin again."
+    },
+    {
+        id: "moonveil",
+        name: "Moonveil",
+        subtitle: "Realm of Dreams",
+        symbol: "☾",
+        image: "Moonlit Fantasy Palace and Floating Isles.png",
+        description: "A dreamlike realm where moonlight reveals memories hidden between reality and imagination.",
+        artifact: "Dream Mirror",
+        artifactSymbol: "☾",
+        clues: [
+            "The moon reveals what daylight cannot.",
+            "A mirror remembers more than a reflection.",
+            "Dreams carry messages from the past.",
+            "The mirror opens when a memory is accepted."
+        ],
+        locations: [
+            "The Moonlit Palace",
+            "The Dream Gardens",
+            "The Silver Lake",
+            "The Starlight Bridge",
+            "The Mirror Sanctuary"
+        ],
+        puzzleQuestion: "I show your face but I am not alive. I reflect everything before me. What am I?",
+        puzzleAnswer: "mirror",
+        lore: "Moonveil exists between dreams and memories. Its Dream Mirror reveals forgotten moments to those willing to understand them."
+    },
+    {
+        id: "solmara",
+        name: "Solmara",
+        subtitle: "Kingdom of Light",
+        symbol: "☀",
+        image: "salmora.png.jpeg",
+        description: "A radiant kingdom where golden light protects the final memory of the ancient world.",
+        artifact: "Sun Relic",
+        artifactSymbol: "☀",
+        clues: [
+            "The first sunrise remembers the beginning.",
+            "Golden light reveals the hidden path.",
+            "The temple protects the final fragment.",
+            "The relic shines when all memories unite."
+        ],
+        locations: [
+            "The Golden Palace",
+            "The Sun Temple",
+            "The Radiant Gardens",
+            "The Dawn Sanctuary",
+            "The Light Chamber"
+        ],
+        puzzleQuestion: "I rise every morning, bring light to the world and disappear at night. What am I?",
+        puzzleAnswer: "sun",
+        lore: "Solmara is the kingdom of light. Its Sun Relic protects the final fragment needed to restore the memories of MYTHICA."
+    }
 ];
 
-/* ---------- LOCATION INFORMATION ---------- */
+/* ================= GAME STATE ================= */
 
-const roomNames = [
-  "The Entrance Chamber",
-  "The Hidden Chamber",
-  "The Memory Chamber"
-];
-
-const roomDescriptions = [
-  "You enter an ancient room. Dusty symbols and forgotten objects surround you.",
-  "A hidden passage reveals traces of an older story. Look carefully for unusual markings.",
-  "This chamber holds the final memories of this place. Every detail may matter."
-];
-
-const objectNames = [
-  "Ancient Inscription",
-  "Forgotten Relic",
-  "Memory Fragment"
-];
-
-/* ---------- SAVED GAME DATA ---------- */
-
-const STORAGE_KEY = "mythica_2_0_save";
-
-function getDefaultSave() {
-  return {
-    clues: {},
-    artifacts: [],
-    memories: [],
-    notes: [],
-    visited: [],
+const defaultState = {
+    discoveredClues: [],
+    solvedArtifacts: [],
+    collectedArtifacts: [],
+    journalEntries: [],
+    restored: false,
+    visitedLocations: [],
     currentRegion: null,
-    currentLocation: null
-  };
+    currentLocation: null,
+    currentRoom: 0
+};
+
+let gameState = loadGame();
+let currentRegion = null;
+let currentLocation = null;
+let currentClueIndex = 0;
+
+/* ================= SAVE AND LOAD ================= */
+
+function loadGame() {
+    try {
+        const saved = localStorage.getItem(SAVE_KEY);
+
+        if (saved) {
+            return {
+                ...defaultState,
+                ...JSON.parse(saved)
+            };
+        }
+    } catch (error) {
+        console.warn("Could not load saved progress.", error);
+    }
+
+    return { ...defaultState };
 }
-
-function loadSave() {
-  try {
-    const saved = localStorage.getItem(STORAGE_KEY);
-
-    if (!saved) return getDefaultSave();
-
-    const data = JSON.parse(saved);
-
-    return {
-      ...getDefaultSave(),
-      ...data,
-      clues: data.clues || {},
-      artifacts: data.artifacts || [],
-      memories: data.memories || [],
-      notes: data.notes || [],
-      visited: data.visited || []
-    };
-  } catch (error) {
-    console.error("Could not load saved progress:", error);
-    return getDefaultSave();
-  }
-}
-
-let game = loadSave();
 
 function saveGame() {
-  try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(game));
-  } catch (error) {
-    console.error("Could not save progress:", error);
-    showToast("Your browser could not save the progress.");
-  }
-
-  updateAll();
+    try {
+        localStorage.setItem(SAVE_KEY, JSON.stringify(gameState));
+    } catch (error) {
+        console.warn("Could not save progress.", error);
+    }
 }
 
-/* ---------- HELPER FUNCTIONS ---------- */
+function resetProgress() {
+    const confirmed = confirm("Are you sure you want to reset your MYTHICA journey?");
 
-function getRegion(id) {
-  return regions.find(region => region.id === id);
+    if (!confirmed) return;
+
+    localStorage.removeItem(SAVE_KEY);
+    gameState = { ...defaultState };
+    currentRegion = null;
+    currentLocation = null;
+
+    updateAll();
+    renderWorldMap();
+    showToast("Your journey has begun again.");
 }
 
-function getClues(id) {
-  return game.clues[id] || [];
-}
+/* ================= HELPER FUNCTIONS ================= */
 
-function hasArtifact(id) {
-  return game.artifacts.includes(id);
-}
-
-function normalizeAnswer(value) {
-  return value
-    .toLowerCase()
-    .trim()
-    .replace(/[^a-z]/g, "");
+function getElement(id) {
+    return document.getElementById(id);
 }
 
 function escapeHTML(value) {
-  return String(value).replace(/[&<>"']/g, character => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#039;"
-  })[character]);
+    return String(value).replace(/[&<>"']/g, character => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+    })[character]);
 }
 
 function showToast(message) {
-  const toast = document.getElementById("toast");
+    const toast = getElement("toast");
+    if (!toast) return;
 
-  if (!toast) return;
+    toast.textContent = message;
+    toast.classList.add("show");
 
-  toast.textContent = message;
-  toast.classList.add("show");
+    clearTimeout(showToast.timer);
 
-  clearTimeout(showToast.timer);
-
-  showToast.timer = setTimeout(() => {
-    toast.classList.remove("show");
-  }, 2600);
+    showToast.timer = setTimeout(() => {
+        toast.classList.remove("show");
+    }, 2800);
 }
 
-function scrollToElement(id) {
-  const element = document.getElementById(id);
+function showSection(sectionId) {
+    const section = getElement(sectionId);
+    if (!section) return;
 
-  if (element) {
-    element.scrollIntoView({
-      behavior: "smooth",
-      block: "start"
+    section.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
     });
-  }
 }
 
-function showPage(id) {
-  [
-    "region-view",
-    "location-view",
-    "puzzle-view"
-  ].forEach(page => {
-    document.getElementById(page).classList.add("hidden");
-  });
-
-  document.getElementById(id).classList.remove("hidden");
-
-  scrollToElement(id);
+function hideExplorationViews() {
+    [
+        "region-exploration",
+        "location-exploration",
+        "puzzle-view"
+    ].forEach(id => {
+        const element = getElement(id);
+        if (element) element.hidden = true;
+    });
 }
 
-/* ---------- WORLD MAP ---------- */
+function getRegion(regionId) {
+    return regions.find(region => region.id === regionId);
+}
+
+function hasVisited(locationId) {
+    return gameState.visitedLocations.includes(locationId);
+}
+
+/* ================= WORLD MAP ================= */
 
 function renderWorldMap() {
-  const container = document.getElementById("region-grid");
+    hideExplorationViews();
 
-  container.innerHTML = regions.map(region => {
-    const recovered = hasArtifact(region.id);
-    const clueCount = getClues(region.id).length;
+    currentRegion = null;
+    currentLocation = null;
 
-    return `
-      <article class="region-card">
-        <div class="region-symbol">${region.symbol}</div>
+    const grid = getElement("region-grid");
+    if (!grid) return;
 
-        <h3>${region.name}</h3>
+    grid.innerHTML = regions.map(region => {
+        const clueCount = gameState.discoveredClues.filter(
+            clue => clue.startsWith(region.id + "-")
+        ).length;
 
-        <p>${region.subtitle}</p>
+        const solved = gameState.solvedArtifacts.includes(region.id);
 
-        <p>
-          ${recovered
-            ? "✦ Artifact recovered"
-            : `${clueCount}/4 clues discovered`}
-        </p>
+        return `
+            <article class="region-card" data-region="${region.id}">
+                <img
+                    class="region-image"
+                    src="${region.image}"
+                    alt="${escapeHTML(region.name)}"
+                    loading="lazy"
+                    style="display:block;width:100%;height:180px;object-fit:cover;border-radius:10px;margin-bottom:18px;"
+                    onerror="this.style.display='none'"
+                >
 
-        <button
-          type="button"
-          data-region="${region.id}"
-          class="open-region"
-        >
-          ${recovered ? "EXPLORE AGAIN" : "EXPLORE REGION"}
+                <div class="region-symbol">${region.symbol}</div>
+
+                <h3>${escapeHTML(region.name)}</h3>
+
+                <p>${escapeHTML(region.subtitle)}</p>
+
+                <p>${escapeHTML(region.description)}</p>
+
+                <div class="region-progress">
+                    Clues: ${clueCount}/4
+                    <span>${solved ? "Artifact Found ✦" : "Artifact Hidden"}</span>
+                </div>
+
+                <button
+                    type="button"
+                    class="primary-btn"
+                    onclick="openRegion('${region.id}')"
+                >
+                    Explore Region
+                </button>
+            </article>
+        `;
+    }).join("");
+
+    showSection("world-map");
+    updateAll();
+}
+
+/* ================= REGION EXPLORATION ================= */
+
+function openRegion(regionId) {
+    const region = getRegion(regionId);
+    if (!region) return;
+
+    currentRegion = region;
+    currentLocation = null;
+
+    gameState.currentRegion = regionId;
+    gameState.currentLocation = null;
+    gameState.currentRoom = 0;
+    saveGame();
+
+    hideExplorationViews();
+
+    getElement("region-title").textContent = region.name;
+    getElement("region-description").textContent = region.description;
+
+    const regionContent = getElement("region-content");
+
+    regionContent.innerHTML = `
+        <div class="region-detail-card">
+            <div class="region-symbol">${region.symbol}</div>
+            <h3>${escapeHTML(region.subtitle)}</h3>
+            <p>${escapeHTML(region.lore)}</p>
+            <p><strong>Ancient Artifact:</strong> ${escapeHTML(region.artifact)}</p>
+            <p><strong>Clues discovered:</strong> ${getRegionClueCount(region.id)}/4</p>
+        </div>
+
+        <div class="clue-list">
+            <h3>Memory Fragments</h3>
+            ${region.clues.map((clue, index) => {
+                const clueId = `${region.id}-${index}`;
+                const found = gameState.discoveredClues.includes(clueId);
+
+                return `
+                    <div class="clue-item">
+                        <span>${found ? "✦" : "◇"}</span>
+                        ${found ? escapeHTML(clue) : "A hidden memory awaits discovery."}
+                    </div>
+                `;
+            }).join("")}
+        </div>
+
+        <button type="button" class="primary-btn"
+            onclick="openPuzzle('${region.id}')">
+            ${gameState.solvedArtifacts.includes(region.id)
+                ? "View Found Artifact"
+                : "Discover Artifact Puzzle"}
         </button>
-      </article>
     `;
-  }).join("");
+
+    const locationGrid = getElement("location-grid");
+
+    locationGrid.innerHTML = `
+        <h3 class="location-heading">Explore the Five Hidden Places</h3>
+
+        ${region.locations.map((location, index) => {
+            const locationId = `${region.id}-location-${index}`;
+
+            return `
+                <article class="location-card">
+                    <div class="location-symbol">${region.symbol}</div>
+                    <h3>${escapeHTML(location)}</h3>
+                    <p>${hasVisited(locationId) ? "Previously explored" : "A place waiting to be discovered."}</p>
+                    <button type="button" class="secondary-btn"
+                        onclick="openLocation('${region.id}', ${index})">
+                        Enter Location
+                    </button>
+                </article>
+            `;
+        }).join("")}
+    `;
+
+    getElement("region-exploration").hidden = false;
+    showSection("region-exploration");
+    updateAll();
 }
 
-/* ---------- REGION VIEW ---------- */
-
-function openRegion(id) {
-  const region = getRegion(id);
-
-  if (!region) return;
-
-  game.currentRegion = id;
-  game.currentLocation = null;
-
-  if (!game.visited.includes(id)) {
-    game.visited.push(id);
-  }
-
-  saveGame();
-
-  const clueCount = getClues(id).length;
-  const recovered = hasArtifact(id);
-
-  document.getElementById("region-content").innerHTML = `
-    <div class="section-heading">
-      <p class="eyebrow">REGION EXPLORATION</p>
-
-      <h2>${region.name}</h2>
-
-      <h3>${region.subtitle}</h3>
-
-      <p>${region.description}</p>
-
-      <p class="quote">${region.lore}</p>
-    </div>
-
-    <div class="panel">
-      <p>Clues discovered: <strong>${clueCount}/4</strong></p>
-
-      <p>
-        Missing Artifact:
-        <strong>${region.artifact}</strong>
-      </p>
-
-      <p>
-        Status:
-        <strong>${recovered ? "Recovered" : "Not yet recovered"}</strong>
-      </p>
-    </div>
-
-    <h3 style="margin-top:35px;color:var(--gold-light)">
-      Explore the Five Locations
-    </h3>
-
-    <div class="location-grid">
-      ${region.locations.map((location, index) => `
-        <article class="location-card">
-          <h3>${index + 1}. ${location}</h3>
-
-          <p>
-            ${index < 4
-              ? "A major clue may be hidden here."
-              : "Explore this place to discover its forgotten story."}
-          </p>
-
-          <button
-            type="button"
-            class="open-location"
-            data-index="${index}"
-          >
-            ENTER LOCATION →
-          </button>
-        </article>
-      `).join("")}
-    </div>
-
-    <div class="panel puzzle-panel" style="margin-top:35px">
-      <p class="eyebrow">THE FINAL MYSTERY</p>
-
-      <h3>${region.artifact}</h3>
-
-      <p>${clueCount}/4 major clues collected</p>
-
-      <button
-        type="button"
-        class="primary-btn open-puzzle"
-      >
-        ${recovered ? "VIEW SOLVED PUZZLE" : "OPEN ARTIFACT PUZZLE"}
-      </button>
-    </div>
-  `;
-
-  showPage("region-view");
+function getRegionClueCount(regionId) {
+    return gameState.discoveredClues.filter(
+        clue => clue.startsWith(regionId + "-")
+    ).length;
 }
 
-/* ---------- LOCATION VIEW ---------- */
+/* ================= LOCATION EXPLORATION ================= */
 
-function openLocation(index) {
-  const region = getRegion(game.currentRegion);
+function openLocation(regionId, locationIndex) {
+    const region = getRegion(regionId);
+    if (!region || !region.locations[locationIndex]) return;
 
-  if (!region || index < 0 || index >= 5) return;
+    currentRegion = region;
+    currentLocation = {
+        id: `${regionId}-location-${locationIndex}`,
+        index: locationIndex,
+        name: region.locations[locationIndex]
+    };
 
-  game.currentLocation = index;
-  saveGame();
+    gameState.currentRegion = regionId;
+    gameState.currentLocation = currentLocation.id;
+    gameState.currentRoom = 0;
 
-  const location = region.locations[index];
-
-  const clueFound = index < 4 &&
-    getClues(region.id).includes(index);
-
-  const clueButton = index < 4
-    ? clueFound
-      ? `<p class="status-message">✦ Major clue already discovered.</p>`
-      : `<button type="button" class="primary-btn collect-clue">
-          INSPECT AND DISCOVER CLUE
-        </button>`
-    : `<p class="status-message">
-        This location contains optional lore rather than a major clue.
-      </p>`;
-
-  document.getElementById("location-content").innerHTML = `
-    <div class="section-heading">
-      <p class="eyebrow">${region.name}</p>
-
-      <h2>${location}</h2>
-
-      <p>${region.lore}</p>
-    </div>
-
-    <div class="panel">
-      <p class="eyebrow">ROOM EXPLORATION</p>
-
-      <h3 id="room-title" style="color:var(--gold-light)">
-        ${roomNames[0]}
-      </h3>
-
-      <p id="room-description">
-        ${roomDescriptions[0]}
-      </p>
-
-      <div class="room-navigation" style="display:flex;gap:10px;flex-wrap:wrap;margin:20px 0">
-        ${roomNames.map((name, roomIndex) => `
-          <button
-            type="button"
-            class="text-btn room-select"
-            data-room="${roomIndex}"
-          >
-            ROOM ${roomIndex + 1}
-          </button>
-        `).join("")}
-      </div>
-
-      <div class="clue-grid">
-        ${objectNames.map((name, objectIndex) => `
-          <div class="clue-card">
-            <h4>${name}</h4>
-
-            <p>
-              ${objectIndex === 0
-                ? "Ancient marks cover its surface."
-                : objectIndex === 1
-                  ? "Something unusual is hidden nearby."
-                  : "A fragment of forgotten history remains."}
-            </p>
-          </div>
-        `).join("")}
-      </div>
-
-      <div id="clue-action">
-        ${clueButton}
-      </div>
-
-      <p style="margin-top:20px;color:var(--muted);font-size:12px">
-        Location ${index + 1} of 5
-      </p>
-    </div>
-  `;
-
-  showPage("location-view");
-}
-
-/* ---------- ROOM NAVIGATION ---------- */
-
-function changeRoom(index) {
-  const title = document.getElementById("room-title");
-  const description = document.getElementById("room-description");
-
-  if (!title || !description) return;
-
-  title.textContent = roomNames[index];
-  description.textContent = roomDescriptions[index];
-
-  document.querySelectorAll(".room-select").forEach(button => {
-    button.style.color =
-      Number(button.dataset.room) === index
-        ? "var(--gold-light)"
-        : "var(--muted)";
-  });
-}
-
-/* ---------- CLUE COLLECTION ---------- */
-
-function collectClue() {
-  const region = getRegion(game.currentRegion);
-  const index = game.currentLocation;
-
-  if (!region || index === null || index >= 4) return;
-
-  const clues = getClues(region.id);
-
-  if (clues.includes(index)) {
-    showToast("You have already discovered this clue.");
-    return;
-  }
-
-  clues.push(index);
-  game.clues[region.id] = clues;
-
-  saveGame();
-
-  document.getElementById("clue-action").innerHTML = `
-    <div class="clue-card">
-      <p class="eyebrow">CLUE DISCOVERED</p>
-
-      <h3>${region.name} — Memory Fragment ${index + 1}</h3>
-
-      <p>${region.clues[index]}</p>
-
-      <p class="status-message">
-        ✦ This clue has been added to your discoveries.
-      </p>
-    </div>
-  `;
-
-  showToast("New clue added to your journal!");
-}
-
-/* ---------- PUZZLE SYSTEM ---------- */
-
-function openPuzzle() {
-  const region = getRegion(game.currentRegion);
-
-  if (!region) return;
-
-  const clues = getClues(region.id);
-  const recovered = hasArtifact(region.id);
-
-  document.getElementById("puzzle-content").innerHTML = `
-    <div class="panel puzzle-panel">
-      <p class="eyebrow">THE FOUR FRAGMENTS</p>
-
-      <h2>${region.name}</h2>
-
-      <h3 style="color:var(--gold-light)">
-        The Mystery of ${region.artifact}
-      </h3>
-
-      <p>
-        Read the clues carefully and discover the missing artifact.
-      </p>
-
-      <div class="clue-grid">
-        ${region.clues.map((clue, index) => `
-          <div class="clue-card">
-            <h4>Clue ${index + 1}</h4>
-
-            <p>
-              ${clues.includes(index)
-                ? clue
-                : "This memory fragment has not been discovered yet."}
-            </p>
-          </div>
-        `).join("")}
-      </div>
-
-      <p>
-        Collected clues: <strong>${clues.length}/4</strong>
-      </p>
-
-      ${
-        recovered
-          ? `
-            <p class="status-message">
-              ✦ Artifact successfully recovered!
-            </p>
-          `
-          : `
-            <label for="puzzle-answer">
-              What is the missing artifact?
-            </label>
-
-            <input
-              id="puzzle-answer"
-              type="text"
-              placeholder="Enter your answer"
-              autocomplete="off"
-            >
-
-            <button
-              type="button"
-              class="primary-btn solve-puzzle"
-              style="width:100%;margin-top:15px"
-            >
-              SOLVE THE MYSTERY
-            </button>
-          `
-      }
-
-      <p
-        id="puzzle-message"
-        class="status-message"
-        aria-live="polite"
-      ></p>
-    </div>
-  `;
-
-  showPage("puzzle-view");
-}
-
-function solvePuzzle() {
-  const region = getRegion(game.currentRegion);
-
-  if (!region) return;
-
-  if (hasArtifact(region.id)) {
-    showToast("This artifact has already been recovered.");
-    return;
-  }
-
-  const clues = getClues(region.id);
-
-  if (clues.length < 4) {
-    document.getElementById("puzzle-message").textContent =
-      "Discover all four major clues before solving this mystery.";
-
-    return;
-  }
-
-  const input = document.getElementById("puzzle-answer");
-
-  const answer = normalizeAnswer(input.value);
-  const correctAnswer = normalizeAnswer(region.answer);
-
-  if (!answer) {
-    document.getElementById("puzzle-message").textContent =
-      "Enter your answer first.";
-
-    return;
-  }
-
-  if (answer === correctAnswer) {
-    game.artifacts.push(region.id);
+    if (!hasVisited(currentLocation.id)) {
+        gameState.visitedLocations.push(currentLocation.id);
+    }
 
     saveGame();
 
-    document.getElementById("puzzle-message").textContent =
-      `Correct! ${region.artifact} has been recovered.`;
+    hideExplorationViews();
 
-    showToast(`${region.artifact} recovered!`);
+    getElement("location-title").textContent = currentLocation.name;
 
-    setTimeout(() => {
-      openPuzzle();
-    }, 900);
+    getElement("location-description").textContent =
+        `You have entered ${currentLocation.name} in ${region.name}. Explore its rooms and uncover hidden memories.`;
 
-  } else {
-    document.getElementById("puzzle-message").textContent =
-      "Not quite. Study the four clues and try again.";
-  }
-}
-
-/* ---------- MEMORY JOURNAL ---------- */
-
-function renderJournal() {
-  const cards = document.getElementById("journal-regions");
-
-  cards.innerHTML = regions.map(region => {
-    const count = getClues(region.id).length;
-    const recovered = hasArtifact(region.id);
-
-    return `
-      <article class="journal-region">
-        <h3>${region.symbol} ${region.name}</h3>
-
-        <p>${region.subtitle}</p>
-
-        <p>${count}/4 clues discovered</p>
-
-        <p>
-          ${recovered
-            ? "✦ Memory restored"
-            : "Memory waiting to be recovered"}
-        </p>
-      </article>
+    getElement("location-content").innerHTML = `
+        <div class="location-intro-card">
+            <div class="region-symbol">${region.symbol}</div>
+            <h3>${escapeHTML(currentLocation.name)}</h3>
+            <p>${escapeHTML(region.description)}</p>
+        </div>
     `;
-  }).join("");
 
-  const select = document.getElementById("memory-region");
-  const previousValue = select.value;
+    renderRoom(0);
 
-  select.innerHTML = regions.map(region => `
-    <option value="${region.id}">
-      ${region.name}
-    </option>
-  `).join("");
-
-  if (getRegion(previousValue)) {
-    select.value = previousValue;
-  }
-
-  renderMemoryNotes();
+    getElement("location-exploration").hidden = false;
+    showSection("location-exploration");
 }
 
-function renderMemoryNotes() {
-  const list = document.getElementById("memory-list");
+/* ================= ROOM SYSTEM ================= */
 
-  list.innerHTML = game.notes.length
-    ? [...game.notes].reverse().map(note => `
-        <article class="memory-entry">
-          <h4>${escapeHTML(note.regionName)}</h4>
+function getRoomData(region, location, roomIndex) {
+    const roomNames = [
+        "The Entrance",
+        "The Hidden Hall",
+        "The Memory Chamber",
+        "The Secret Sanctuary"
+    ];
 
-          <p>${escapeHTML(note.text)}</p>
+    const roomDescriptions = [
+        "An ancient entrance welcomes you. The air carries whispers from another time.",
+        "A mysterious hall contains forgotten symbols and traces of the past.",
+        "Fragments of memories appear within this quiet chamber.",
+        "You have reached the deepest part of this hidden place."
+    ];
 
-          <small>${escapeHTML(note.date)}</small>
-        </article>
-      `).join("")
-    : "<p>No personal notes saved yet.</p>";
+    return {
+        name: roomNames[roomIndex],
+        description: roomDescriptions[roomIndex]
+    };
 }
+
+function renderRoom(roomIndex) {
+    if (!currentRegion || !currentLocation) return;
+
+    const totalRooms = 4;
+
+    if (roomIndex < 0 || roomIndex >= totalRooms) return;
+
+    gameState.currentRoom = roomIndex;
+    saveGame();
+
+    const room = getRoomData(currentRegion, currentLocation, roomIndex);
+    const roomContainer = getElement("room-container");
+
+    roomContainer.innerHTML = `
+        <div class="room-card">
+            <p class="section-eyebrow">ROOM ${roomIndex + 1} OF ${totalRooms}</p>
+            <h3>${escapeHTML(room.name)}</h3>
+            <p>${escapeHTML(room.description)}</p>
+
+            <div class="room-object">
+                <span class="room-object-symbol">✧</span>
+                <p>A mysterious memory fragment rests here.</p>
+
+                <button type="button" class="primary-btn"
+                    onclick="discoverLocationClue(${roomIndex})">
+                    Examine Object
+                </button>
+            </div>
+        </div>
+    `;
+
+    getElement("previous-room").disabled = roomIndex === 0;
+
+    getElement("next-room").textContent =
+        roomIndex === totalRooms - 1 ? "Return to Region" : "Continue";
+
+    getElement("previous-room").onclick = () => {
+        renderRoom(gameState.currentRoom - 1);
+    };
+
+    getElement("next-room").onclick = () => {
+        if (gameState.currentRoom === totalRooms - 1) {
+            openRegion(currentRegion.id);
+        } else {
+            renderRoom(gameState.currentRoom + 1);
+        }
+    };
+}
+
+function discoverLocationClue(roomIndex) {
+    if (!currentRegion || !currentLocation) return;
+
+    const clueIndex = (currentLocation.index + roomIndex) % 4;
+    const clueId = `${currentRegion.id}-${clueIndex}`;
+
+    if (gameState.discoveredClues.includes(clueId)) {
+        showToast("You have already discovered this memory.");
+        return;
+    }
+
+    gameState.discoveredClues.push(clueId);
+    saveGame();
+
+    const roomContainer = getElement("room-container");
+
+    roomContainer.insertAdjacentHTML("beforeend", `
+        <div class="discovered-memory">
+            <h3>✦ Memory Discovered</h3>
+            <p>${escapeHTML(currentRegion.clues[clueIndex])}</p>
+        </div>
+    `);
+
+    showToast("A forgotten memory has returned!");
+    updateAll();
+}
+
+/* ================= ARTIFACT PUZZLE ================= */
+
+function openPuzzle(regionId) {
+    const region = getRegion(regionId);
+    if (!region) return;
+
+    currentRegion = region;
+
+    hideExplorationViews();
+
+    getElement("puzzle-title").textContent =
+        `${region.artifact} – Ancient Puzzle`;
+
+    getElement("puzzle-description").textContent =
+        `Solve the mystery of ${region.name} to discover its ancient artifact.`;
+
+    const puzzleContent = getElement("puzzle-content");
+
+    if (gameState.solvedArtifacts.includes(regionId)) {
+        puzzleContent.innerHTML = `
+            <div class="puzzle-card">
+                <div class="artifact-symbol">${region.artifactSymbol}</div>
+                <h3>Artifact Discovered</h3>
+                <p>You have already restored the ${escapeHTML(region.artifact)}.</p>
+                <button class="secondary-btn" onclick="openRegion('${region.id}')">
+                    Return to Region
+                </button>
+            </div>
+        `;
+    } else {
+        puzzleContent.innerHTML = `
+            <div class="puzzle-card">
+                <div class="artifact-symbol">◇</div>
+                <h3>${escapeHTML(region.name)}'s Riddle</h3>
+                <p>${escapeHTML(region.puzzleQuestion)}</p>
+
+                <label for="puzzle-answer">Your Answer</label>
+                <input
+                    type="text"
+                    id="puzzle-answer"
+                    placeholder="Enter your answer..."
+                    autocomplete="off"
+                >
+
+                <button type="button" class="primary-btn"
+                    onclick="checkPuzzleAnswer('${region.id}')">
+                    Submit Answer
+                </button>
+
+                <p id="puzzle-feedback" class="message-text" aria-live="polite"></p>
+            </div>
+        `;
+    }
+
+    getElement("puzzle-view").hidden = false;
+    showSection("puzzle-view");
+}
+
+function checkPuzzleAnswer(regionId) {
+    const region = getRegion(regionId);
+    if (!region) return;
+
+    const input = getElement("puzzle-answer");
+    const feedback = getElement("puzzle-feedback");
+
+    if (!input || !feedback) return;
+
+    const answer = input.value.trim().toLowerCase();
+
+    if (!answer) {
+        feedback.textContent = "Enter an answer to continue.";
+        return;
+    }
+
+    if (answer === region.puzzleAnswer.toLowerCase()) {
+        if (!gameState.solvedArtifacts.includes(regionId)) {
+            gameState.solvedArtifacts.push(regionId);
+            gameState.collectedArtifacts.push({
+                regionId: regionId,
+                name: region.artifact,
+                symbol: region.artifactSymbol
+            });
+        }
+
+        saveGame();
+
+        feedback.textContent = `Correct! You discovered the ${region.artifact}.`;
+
+        showToast(`${region.artifact} collected!`);
+
+        updateAll();
+
+        setTimeout(() => {
+            openRegion(regionId);
+        }, 1300);
+    } else {
+        feedback.textContent = "That is not the answer. Think carefully and try again.";
+    }
+}
+
+/* ================= MYSTERY DISCOVERY ================= */
+
+function discoverMysteryClue() {
+    const available = [];
+
+    regions.forEach(region => {
+        region.clues.forEach((clue, index) => {
+            const clueId = `${region.id}-${index}`;
+
+            if (!gameState.discoveredClues.includes(clueId)) {
+                available.push({
+                    region,
+                    clue,
+                    clueId
+                });
+            }
+        });
+    });
+
+    const status = getElement("clue-status");
+    const message = getElement("clue-message");
+
+    if (available.length === 0) {
+        status.textContent = "All available memories have been discovered.";
+        message.textContent = "Every clue has returned to MYTHICA.";
+        return;
+    }
+
+    const selected = available[0];
+
+    gameState.discoveredClues.push(selected.clueId);
+    saveGame();
+
+    status.textContent = selected.clue;
+    message.textContent = `A memory from ${selected.region.name} has been discovered!`;
+
+    showToast("A new memory has been found.");
+
+    updateAll();
+}
+
+/* ================= MEMORY JOURNAL ================= */
 
 function saveMemory() {
-  const regionId = document.getElementById("memory-region").value;
-  const input = document.getElementById("memory-input");
-  const message = document.getElementById("memory-message");
+    const input = getElement("memory-input");
+    const message = getElement("memory-message");
 
-  const text = input.value.trim();
-  const region = getRegion(regionId);
+    if (!input || !message) return;
 
-  if (!text) {
-    message.textContent = "Write a memory before saving.";
-    return;
-  }
+    const text = input.value.trim();
 
-  game.notes.push({
-    region: regionId,
-    regionName: region.name,
-    text,
-    date: new Date().toLocaleString()
-  });
+    if (!text) {
+        message.textContent = "Write a memory before saving.";
+        return;
+    }
 
-  saveGame();
+    gameState.journalEntries.unshift({
+        id: Date.now(),
+        text: text,
+        date: new Date().toLocaleString()
+    });
 
-  input.value = "";
-  message.textContent = "Your memory has been saved!";
+    saveGame();
+
+    input.value = "";
+    message.textContent = "Your memory has been saved.";
+
+    renderJournal();
+    showToast("Memory added to your journal.");
 }
 
-/* ---------- INVENTORY ---------- */
+function renderJournal() {
+    const list = getElement("memory-list");
+    if (!list) return;
+
+    if (gameState.journalEntries.length === 0) {
+        list.innerHTML = "<p>No memories recorded yet. Begin your journey!</p>";
+        return;
+    }
+
+    list.innerHTML = gameState.journalEntries.map(entry => `
+        <article class="journal-entry">
+            <p>${escapeHTML(entry.text)}</p>
+            <small>${escapeHTML(entry.date)}</small>
+            <button type="button" class="secondary-btn"
+                onclick="deleteMemory(${Number(entry.id)})">
+                Delete
+            </button>
+        </article>
+    `).join("");
+}
+
+function deleteMemory(id) {
+    gameState.journalEntries = gameState.journalEntries.filter(
+        entry => entry.id !== id
+    );
+
+    saveGame();
+    renderJournal();
+    showToast("Journal entry deleted.");
+}
+
+/* ================= INVENTORY ================= */
 
 function renderInventory() {
-  const container = document.getElementById("inventory-grid");
+    const list = getElement("inventory-list");
+    if (!list) return;
 
-  container.innerHTML = regions.map(region => {
-    const recovered = hasArtifact(region.id);
+    if (gameState.collectedArtifacts.length === 0) {
+        list.innerHTML = "<p>No artifacts collected yet. Solve the regional puzzles to find them.</p>";
+        return;
+    }
 
-    return `
-      <article class="inventory-item">
-        <div class="artifact-symbol">
-          ${recovered ? region.artifactSymbol : "◇"}
-        </div>
-
-        <h3>${region.artifact}</h3>
-
-        <p>${region.name}</p>
-
-        <p>
-          ${recovered
-            ? "✦ Recovered"
-            : "Not yet discovered"}
-        </p>
-      </article>
-    `;
-  }).join("");
+    list.innerHTML = gameState.collectedArtifacts.map(artifact => `
+        <article class="inventory-item">
+            <div class="artifact-symbol">${artifact.symbol}</div>
+            <h3>${escapeHTML(artifact.name)}</h3>
+            <p>${escapeHTML(getRegion(artifact.regionId)?.name || "")}</p>
+        </article>
+    `).join("");
 }
 
-/* ---------- WORLD RESTORATION ---------- */
+/* ================= WORLD LORE ================= */
 
-function renderRestoration() {
-  const container = document.getElementById("restoration-grid");
+function renderLore() {
+    const container = getElement("lore-content");
+    if (!container) return;
 
-  const count = game.artifacts.length;
-  const percent = Math.round((count / regions.length) * 100);
-
-  container.innerHTML = regions.map(region => `
-    <article class="restoration-item">
-      <div class="artifact-symbol">
-        ${hasArtifact(region.id) ? region.artifactSymbol : "◇"}
-      </div>
-
-      <h3>${region.name}</h3>
-
-      <p>
-        ${hasArtifact(region.id)
-          ? "Memory restored"
-          : "Waiting for restoration"}
-      </p>
-    </article>
-  `).join("");
-
-  document.getElementById("ending-progress").textContent =
-    `${count}/8 artifacts recovered — ${percent}% of Mythica restored.`;
-
-  const ending = document.getElementById("ending-card");
-
-  if (count === 8) {
-    ending.classList.remove("hidden");
-  } else {
-    ending.classList.add("hidden");
-  }
+    container.innerHTML = regions.map(region => `
+        <article class="lore-card">
+            <div class="region-symbol">${region.symbol}</div>
+            <h3>${escapeHTML(region.name)}</h3>
+            <p>${escapeHTML(region.lore)}</p>
+        </article>
+    `).join("");
 }
 
-/* ---------- UPDATE ALL ---------- */
+/* ================= WORLD TRANSFORMATION ================= */
+
+function restoreWorld() {
+    const message = getElement("world-message");
+
+    const totalArtifacts = regions.length;
+    const foundArtifacts = gameState.solvedArtifacts.length;
+
+    if (foundArtifacts === totalArtifacts) {
+        gameState.restored = true;
+
+        message.textContent =
+            "All eight artifacts have returned. The forgotten world is whole again. MYTHICA remembers.";
+
+        document.body.classList.add("world-restored");
+
+        showToast("MYTHICA has been restored!");
+    } else {
+        message.textContent =
+            `${foundArtifacts} of ${totalArtifacts} artifacts restored. Discover the remaining artifacts to awaken the entire world.`;
+
+        showToast("More memories are waiting to be restored.");
+    }
+
+    saveGame();
+    updateAll();
+}
+
+/* ================= FINAL PROGRESS ================= */
+
+function updateProgress() {
+    const totalClues = regions.length * 4;
+    const foundClues = gameState.discoveredClues.length;
+
+    const totalArtifacts = regions.length;
+    const foundArtifacts = gameState.solvedArtifacts.length;
+
+    const progress = Math.round(
+        ((foundClues + foundArtifacts) /
+        (totalClues + totalArtifacts)) * 100
+    );
+
+    const progressBar = getElement("progress-bar");
+    const progressText = getElement("progress-text");
+
+    if (progressBar) {
+        progressBar.style.width = `${progress}%`;
+    }
+
+    if (progressText) {
+        progressText.textContent = `${progress}%`;
+    }
+}
+
+/* ================= UPDATE ALL SECTIONS ================= */
 
 function updateAll() {
-  const count = game.artifacts.length;
-  const percent = Math.round((count / 8) * 100);
+    renderJournal();
+    renderInventory();
+    renderLore();
+    updateProgress();
 
-  document.getElementById("header-progress").textContent =
-    `${count} / 8 artifacts`;
+    const worldMessage = getElement("world-message");
 
-  document.getElementById("header-progress-bar").style.width =
-    `${percent}%`;
+    if (worldMessage && !gameState.restored) {
+        worldMessage.textContent =
+            `${gameState.solvedArtifacts.length} of 8 ancient artifacts have been restored.`;
+    }
 
-  document.getElementById("world-summary").textContent =
-    `${count} of 8 artifacts restored`;
+    const ending = getElement("ending");
 
-  document.getElementById("world-percent").textContent =
-    `${percent}%`;
+    if (ending) {
+        ending.classList.toggle(
+            "ending-unlocked",
+            gameState.solvedArtifacts.length === regions.length
+        );
+    }
 
-  document.getElementById("world-progress-bar").style.width =
-    `${percent}%`;
-
-  renderWorldMap();
-  renderJournal();
-  renderInventory();
-  renderRestoration();
+    document.body.classList.toggle(
+        "world-restored",
+        gameState.restored
+    );
 }
 
-/* ---------- EVENT LISTENERS ---------- */
+/* ================= MOBILE NAVIGATION ================= */
 
-document.getElementById("begin-btn").addEventListener("click", () => {
-  scrollToElement("world-map");
-});
+function setupNavigation() {
+    const menuButton = getElement("menu-toggle");
+    const navigation = document.querySelector(".main-nav");
 
-document.getElementById("region-grid").addEventListener("click", event => {
-  const button = event.target.closest(".open-region");
+    if (!menuButton || !navigation) return;
 
-  if (button) {
-    openRegion(button.dataset.region);
-  }
-});
+    menuButton.addEventListener("click", () => {
+        navigation.classList.toggle("active");
+    });
 
-document.getElementById("region-content").addEventListener("click", event => {
-  const locationButton = event.target.closest(".open-location");
+    navigation.querySelectorAll("a").forEach(link => {
+        link.addEventListener("click", () => {
+            navigation.classList.remove("active");
+        });
+    });
+}
 
-  if (locationButton) {
-    openLocation(Number(locationButton.dataset.index));
-    return;
-  }
+/* ================= EVENT LISTENERS ================= */
 
-  if (event.target.closest(".open-puzzle")) {
-    openPuzzle();
-  }
-});
+function setupEventListeners() {
+    const discoverButton = getElement("discover-btn");
+    const saveButton = getElement("save-memory");
+    const transformButton = getElement("transform-btn");
 
-document.getElementById("location-content").addEventListener("click", event => {
-  const roomButton = event.target.closest(".room-select");
+    if (discoverButton) {
+        discoverButton.addEventListener("click", discoverMysteryClue);
+    }
 
-  if (roomButton) {
-    changeRoom(Number(roomButton.dataset.room));
-    return;
-  }
+    if (saveButton) {
+        saveButton.addEventListener("click", saveMemory);
+    }
 
-  if (event.target.closest(".collect-clue")) {
-    collectClue();
-  }
-});
+    if (transformButton) {
+        transformButton.addEventListener("click", restoreWorld);
+    }
+}
 
-document.getElementById("puzzle-content").addEventListener("click", event => {
-  if (event.target.closest(".solve-puzzle")) {
-    solvePuzzle();
-  }
-});
+/* ================= INITIALIZATION ================= */
 
-document.getElementById("save-memory").addEventListener("click", saveMemory);
+function initializeMythica() {
+    setupNavigation();
+    setupEventListeners();
 
-document.querySelector(".back-world").addEventListener("click", () => {
-  scrollToElement("world-map");
-});
+    updateAll();
+    renderWorldMap();
 
-document.querySelector(".back-region").addEventListener("click", () => {
-  if (game.currentRegion) {
-    openRegion(game.currentRegion);
-  }
-});
+    if (gameState.restored) {
+        document.body.classList.add("world-restored");
+    }
 
-document.querySelector(".back-location").addEventListener("click", () => {
-  if (game.currentRegion && game.currentLocation !== null) {
-    openLocation(game.currentLocation);
-  }
-});
+    console.log("MYTHICA initialized successfully.");
+}
 
-document.getElementById("return-world").addEventListener("click", () => {
-  scrollToElement("world-map");
-});
+document.addEventListener("DOMContentLoaded", initializeMythica);
 
-document.getElementById("puzzle-content").addEventListener("keydown", event => {
-  if (
-    event.key === "Enter" &&
-    event.target.id === "puzzle-answer"
-  ) {
-    solvePuzzle();
-  }
-});
-
-/* ---------- INITIALIZE ---------- */
-
-updateAll();
-
-console.log("MYTHICA 2.0 initialized successfully.");
-
+/* ================= END OF MYTHICA SCRIPT ================= */

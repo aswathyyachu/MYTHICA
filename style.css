@@ -1,4 +1,5 @@
 
+
 /* ========================================
    MYTHICA 2.0
    A World That Remembers You
@@ -35,11 +36,6 @@ html {
 
 body {
   background:
-    linear-gradient(
-      rgba(5, 8, 20, 0.58),
-      rgba(5, 8, 20, 0.78)
-    ),
-    url("mythica-bg.png.jpeg") center / cover fixed,
     radial-gradient(ellipse at 50% 0%, #20234b 0%, transparent 55%),
     var(--bg);
   color: var(--white);
